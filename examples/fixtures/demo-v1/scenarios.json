@@ -1,0 +1,671 @@
+{
+  "fixtureVersion": "demo-v1",
+  "fixtureNotice": "DATOS FICTICIOS — SOLO PARA PRUEBAS. No usar para buscar servicios ni orientar a personas.",
+  "policyFile": "mandatory-policy.json",
+  "scenarios": [
+    {
+      "id": "full",
+      "datasetFile": "full-dataset.json",
+      "request": {},
+      "expected": {
+        "schemaValid": true,
+        "outcome": "selection",
+        "serviceIdsByResource": {
+          "demo-sis": [
+            "social-sis"
+          ],
+          "demo-saier": [
+            "social-saier"
+          ],
+          "demo-cuesb": [
+            "social-cuesb"
+          ],
+          "demo-a": [
+            "shower",
+            "lunch",
+            "luggage"
+          ],
+          "demo-b": [
+            "shower",
+            "lunch"
+          ],
+          "demo-c": [
+            "luggage",
+            "shower"
+          ],
+          "demo-01": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-02": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-03": [
+            "service-1",
+            "legal-long"
+          ],
+          "demo-04": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-05": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-06": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-07": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-08": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-09": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-10": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-11": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-12": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-13": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-14": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-15": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-16": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-17": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-18": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-19": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-20": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-21": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-22": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-23": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-24": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-25": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-26": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-27": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-28": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-29": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-30": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-31": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-32": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-33": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-34": [
+            "service-1",
+            "service-2"
+          ]
+        },
+        "noMatchingServicesNotice": false
+      },
+      "reviewNotes": "40 locations, 78 eligible services; every record is fictional."
+    },
+    {
+      "id": "empty-filters",
+      "datasetFile": "full-dataset.json",
+      "request": {
+        "filters": {
+          "categories": [],
+          "serviceTypes": [],
+          "districts": []
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "outcome": "selection",
+        "serviceIdsByResource": {
+          "demo-sis": [
+            "social-sis"
+          ],
+          "demo-saier": [
+            "social-saier"
+          ],
+          "demo-cuesb": [
+            "social-cuesb"
+          ],
+          "demo-a": [
+            "shower",
+            "lunch",
+            "luggage"
+          ],
+          "demo-b": [
+            "shower",
+            "lunch"
+          ],
+          "demo-c": [
+            "luggage",
+            "shower"
+          ],
+          "demo-01": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-02": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-03": [
+            "service-1",
+            "legal-long"
+          ],
+          "demo-04": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-05": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-06": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-07": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-08": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-09": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-10": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-11": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-12": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-13": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-14": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-15": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-16": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-17": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-18": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-19": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-20": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-21": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-22": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-23": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-24": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-25": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-26": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-27": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-28": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-29": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-30": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-31": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-32": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-33": [
+            "service-1",
+            "service-2"
+          ],
+          "demo-34": [
+            "service-1",
+            "service-2"
+          ]
+        },
+        "noMatchingServicesNotice": false
+      },
+      "reviewNotes": ""
+    },
+    {
+      "id": "personalized",
+      "datasetFile": "full-dataset.json",
+      "request": {
+        "filters": {
+          "serviceTypes": [
+            "shower",
+            "luggage"
+          ],
+          "districts": [
+            "ciutat_vella",
+            "sant_marti"
+          ]
+        },
+        "options": {
+          "colorMode": "monochrome"
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "outcome": "selection",
+        "serviceIdsByResource": {
+          "demo-sis": [
+            "social-sis"
+          ],
+          "demo-saier": [
+            "social-saier"
+          ],
+          "demo-cuesb": [
+            "social-cuesb"
+          ],
+          "demo-a": [
+            "shower",
+            "luggage"
+          ],
+          "demo-c": [
+            "luggage",
+            "shower"
+          ]
+        },
+        "noMatchingServicesNotice": false
+      },
+      "reviewNotes": "PRD A/B/C scenario: A and C match, B is outside the chosen districts; all mandatory locations are outside them too."
+    },
+    {
+      "id": "mixed-eligibility",
+      "datasetFile": "mixed-eligibility.json",
+      "request": {
+        "filters": {
+          "serviceTypes": [
+            "shower",
+            "luggage"
+          ],
+          "districts": [
+            "ciutat_vella",
+            "sant_marti"
+          ]
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "outcome": "selection",
+        "serviceIdsByResource": {
+          "demo-sis": [
+            "social-sis"
+          ],
+          "demo-saier": [
+            "social-saier"
+          ],
+          "demo-cuesb": [
+            "social-cuesb"
+          ],
+          "demo-a": [
+            "shower",
+            "luggage"
+          ],
+          "demo-c": [
+            "luggage",
+            "shower"
+          ]
+        },
+        "noMatchingServicesNotice": false
+      },
+      "reviewNotes": "Same selection despite draft/pending/inactive resources, restricted services, unknown access, unrelated laundry/food, and unrelated shower at a mandatory location."
+    },
+    {
+      "id": "no-matches",
+      "datasetFile": "full-dataset.json",
+      "request": {
+        "filters": {
+          "serviceTypes": [
+            "shower"
+          ],
+          "districts": [
+            "les_corts"
+          ]
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "outcome": "selection",
+        "serviceIdsByResource": {
+          "demo-sis": [
+            "social-sis"
+          ],
+          "demo-saier": [
+            "social-saier"
+          ],
+          "demo-cuesb": [
+            "social-cuesb"
+          ]
+        },
+        "noMatchingServicesNotice": true
+      },
+      "reviewNotes": "No ordinary shower exists in this fixture district. Mandatory locations remain, without any unrelated services."
+    },
+    {
+      "id": "long-content",
+      "datasetFile": "full-dataset.json",
+      "request": {
+        "filters": {
+          "serviceTypes": [
+            "legal_advice"
+          ],
+          "districts": [
+            "sants_montjuic"
+          ]
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "outcome": "selection",
+        "serviceIdsByResource": {
+          "demo-sis": [
+            "social-sis"
+          ],
+          "demo-saier": [
+            "social-saier"
+          ],
+          "demo-cuesb": [
+            "social-cuesb"
+          ],
+          "demo-03": [
+            "legal-long"
+          ]
+        },
+        "noMatchingServicesNotice": false
+      },
+      "reviewNotes": "Preserve all 24 paragraphs and the final sentinel line; pagination belongs to T014."
+    },
+    {
+      "id": "category-or-type",
+      "datasetFile": "mixed-eligibility.json",
+      "request": {
+        "filters": {
+          "categories": [
+            "hygiene"
+          ],
+          "serviceTypes": [
+            "luggage",
+            "lunch"
+          ],
+          "districts": [
+            "ciutat_vella"
+          ]
+        }
+      },
+      "expected": {
+        "schemaValid": true,
+        "outcome": "selection",
+        "serviceIdsByResource": {
+          "demo-sis": [
+            "social-sis"
+          ],
+          "demo-saier": [
+            "social-saier"
+          ],
+          "demo-cuesb": [
+            "social-cuesb"
+          ],
+          "demo-a": [
+            "shower",
+            "lunch",
+            "luggage",
+            "unrelated-laundry"
+          ]
+        },
+        "noMatchingServicesNotice": false
+      },
+      "reviewNotes": "Category and type alternatives use OR; the selected district still restricts ordinary services."
+    },
+    {
+      "id": "missing-mandatory",
+      "datasetFile": "missing-mandatory.json",
+      "request": {},
+      "expected": {
+        "schemaValid": true,
+        "outcome": "domain-error",
+        "errorCode": "MISSING_SOCIAL_SERVICES",
+        "missingMandatoryPairs": [
+          {
+            "resourceId": "demo-sis",
+            "serviceId": "social-sis"
+          },
+          {
+            "resourceId": "demo-saier",
+            "serviceId": "social-saier"
+          },
+          {
+            "resourceId": "demo-cuesb",
+            "serviceId": "social-cuesb"
+          }
+        ],
+        "invalidMandatoryPairs": []
+      },
+      "reviewNotes": "Schema-valid input; expected failure of the future T009 policy. No partial PDF should be returned."
+    },
+    {
+      "id": "incomplete-mandatory",
+      "datasetFile": "incomplete-mandatory.json",
+      "request": {},
+      "expected": {
+        "schemaValid": true,
+        "outcome": "domain-error",
+        "errorCode": "MISSING_SOCIAL_SERVICES",
+        "missingMandatoryPairs": [
+          {
+            "resourceId": "demo-saier",
+            "serviceId": "social-saier"
+          },
+          {
+            "resourceId": "demo-cuesb",
+            "serviceId": "social-cuesb"
+          }
+        ],
+        "invalidMandatoryPairs": []
+      },
+      "reviewNotes": "Schema-valid input; expected failure of the future T009 policy. No partial PDF should be returned."
+    },
+    {
+      "id": "invalid-mandatory",
+      "datasetFile": "invalid-mandatory.json",
+      "request": {},
+      "expected": {
+        "schemaValid": true,
+        "outcome": "domain-error",
+        "errorCode": "MISSING_SOCIAL_SERVICES",
+        "missingMandatoryPairs": [],
+        "invalidMandatoryPairs": [
+          {
+            "resourceId": "demo-sis",
+            "serviceId": "social-sis"
+          },
+          {
+            "resourceId": "demo-saier",
+            "serviceId": "social-saier"
+          },
+          {
+            "resourceId": "demo-cuesb",
+            "serviceId": "social-cuesb"
+          }
+        ]
+      },
+      "reviewNotes": "Schema-valid input; expected failure of the future T009 policy. No partial PDF should be returned."
+    },
+    {
+      "id": "invalid-location",
+      "datasetFile": "invalid-location.json",
+      "request": {},
+      "expected": {
+        "schemaValid": false,
+        "outcome": "schema-error",
+        "errorCode": "INVALID_REQUEST",
+        "issues": [
+          {
+            "field": "/dataset/resources/3/location/longitude",
+            "code": "REQUIRED_FIELD"
+          }
+        ]
+      },
+      "reviewNotes": "Intentionally invalid input. The private sentinel, when present, is invented and must not be echoed in diagnostics."
+    },
+    {
+      "id": "invalid-schedule",
+      "datasetFile": "invalid-schedule.json",
+      "request": {},
+      "expected": {
+        "schemaValid": false,
+        "outcome": "schema-error",
+        "errorCode": "INVALID_REQUEST",
+        "issues": [
+          {
+            "field": "/dataset/resources/3/services/0/schedule",
+            "code": "REQUIRED_FIELD"
+          }
+        ]
+      },
+      "reviewNotes": "Intentionally invalid input. The private sentinel, when present, is invented and must not be echoed in diagnostics."
+    },
+    {
+      "id": "private-field",
+      "datasetFile": "private-field.json",
+      "request": {},
+      "expected": {
+        "schemaValid": false,
+        "outcome": "schema-error",
+        "errorCode": "INVALID_REQUEST",
+        "issues": [
+          {
+            "field": "/dataset/resources/3/internalContact",
+            "code": "UNKNOWN_FIELD"
+          }
+        ]
+      },
+      "reviewNotes": "Intentionally invalid input. The private sentinel, when present, is invented and must not be echoed in diagnostics."
+    }
+  ]
+}

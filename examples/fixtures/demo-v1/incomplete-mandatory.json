@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0",
+  "language": "es",
+  "sourceUpdatedAt": "2026-11-28T10:00:00+01:00",
+  "resources": [
+    {
+      "id": "demo-sis",
+      "name": "FICTICIO — punto de prueba demo-sis",
+      "location": {
+        "address": "DIRECCIÓN FICTICIA — punto demo-sis; no visitar",
+        "district": "eixample",
+        "latitude": 41.389,
+        "longitude": 2.162,
+        "directions": "DATOS FICTICIOS — SOLO PARA PRUEBAS. No usar para buscar servicios ni orientar a personas."
+      },
+      "active": true,
+      "publicationStatus": "published",
+      "services": [
+        {
+          "id": "social-sis",
+          "category": "social_services",
+          "types": [
+            "sis"
+          ],
+          "name": "FICTICIO — social-sis",
+          "schedule": "Horario ficticio: lunes y miércoles, 09:00–12:00. Cerrado en festivos ficticios.",
+          "accessConditions": "DATOS FICTICIOS — SOLO PARA PRUEBAS. No usar para buscar servicios ni orientar a personas. Condición de prueba: presentarse durante el horario simulado.",
+          "directAccess": true,
+          "active": true,
+          "publicationStatus": "published"
+        }
+      ]
+    },
+    {
+      "id": "demo-a",
+      "name": "FICTICIO — punto de prueba demo-a",
+      "location": {
+        "address": "DIRECCIÓN FICTICIA — punto demo-a; no visitar",
+        "district": "ciutat_vella",
+        "latitude": 41.38,
+        "longitude": 2.173,
+        "directions": "DATOS FICTICIOS — SOLO PARA PRUEBAS. No usar para buscar servicios ni orientar a personas."
+      },
+      "active": true,
+      "publicationStatus": "published",
+      "services": [
+        {
+          "id": "shower",
+          "category": "hygiene",
+          "types": [
+            "shower"
+          ],
+          "name": "FICTICIO — shower",
+          "schedule": "Horario ficticio: lunes y miércoles, 09:00–12:00. Cerrado en festivos ficticios.",
+          "accessConditions": "DATOS FICTICIOS — SOLO PARA PRUEBAS. No usar para buscar servicios ni orientar a personas. Condición de prueba: presentarse durante el horario simulado.",
+          "directAccess": true,
+          "active": true,
+          "publicationStatus": "published",
+          "appointment": {
+            "required": false,
+            "instructions": "FICTICIO: información en la entrada de prueba."
+          }
+        },
+        {
+          "id": "lunch",
+          "category": "food",
+          "types": [
+            "lunch"
+          ],
+          "name": "FICTICIO — lunch",
+          "schedule": "Horario ficticio: lunes y miércoles, 09:00–12:00. Cerrado en festivos ficticios.",
+          "accessConditions": "DATOS FICTICIOS — SOLO PARA PRUEBAS. No usar para buscar servicios ni orientar a personas. Condición de prueba: presentarse durante el horario simulado.",
+          "directAccess": true,
+          "active": true,
+          "publicationStatus": "published"
+        },
+        {
+          "id": "luggage",
+          "category": "storage",
+          "types": [
+            "luggage"
+          ],
+          "name": "FICTICIO — luggage",
+          "schedule": "Horario ficticio: lunes y miércoles, 09:00–12:00. Cerrado en festivos ficticios.",
+          "accessConditions": "DATOS FICTICIOS — SOLO PARA PRUEBAS. No usar para buscar servicios ni orientar a personas. Condición de prueba: presentarse durante el horario simulado.",
+          "directAccess": true,
+          "active": true,
+          "publicationStatus": "published",
+          "pets": {
+            "allowed": false,
+            "details": "FICTICIO: el animal permanece en la entrada de prueba.",
+            "schedule": "Horario ficticio: 09:00–12:00."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -47,14 +47,15 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T005 — Add fictional datasets and expected selection results
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Includes a fictional 40-location/78-service dataset, mixed-eligibility input, six failure inputs, demo-policy references, thirteen explicit scenario expectations, and request materialization. Verified: 65 tests with warnings treated as errors, all thirteen structural outcomes, lint/format and schema consistency checks, a materialized personalized request, fixture capacity, and documentation links. See [fixture guide](examples/fixtures/demo-v1/README.md). Domain outcomes are stored expectations for future modules; no eligibility, policy enforcement, filtering, rendering, or HTTP work from later tasks has been implemented.
 - **Description:** Create clearly labeled fictional fixtures for a full guide, a personalized guide, and failure cases. Include all configured demonstration Social Services, multiple services per location, different districts, restricted records, unknown access, long content, and a dataset of at least 40 resources and 76 services.
 - **Commit message:** `test: add fictional guide datasets and expected selections`
 - **Checks:** Fixtures contain no real private information and make no production approval claim. Expected results cover showers/storage in Ciutat Vella and Sant Martí, Social Services outside those districts, and zero ordinary matches.
 
 ### T006 — Prove geographical map and PDF rendering feasibility
 
-- **Status:** blocked by [T003], [T005]
+- **Status:** ready to be picked up
 - **Description:** Build a small reproducible experiment using the fictional data to choose the PDF renderer and licensed Barcelona map approach. Verify selectable text, embedded fonts, geographic alignment, printable map resolution, and required native dependencies. Record the decision and asset/license sources.
 - **Commit message:** `chore: verify map and PDF rendering feasibility`
 - **Checks:** A sample A4 PDF contains a real geographical map and aligned numbered markers. Document initial render timing, monochrome quality, map coverage, licensing feasibility, and any unresolved dependency; a schematic map does not count as success.
@@ -70,7 +71,7 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T008 — Enforce resource and service publication eligibility
 
-- **Status:** blocked by [T004], [T005]
+- **Status:** ready to be picked up
 - **Description:** Implement pure eligibility rules requiring both resources and services to be active and published, with service direct access explicitly `true`. Use public-field allowlists and exclude private source metadata from the document-facing model.
 - **Commit message:** `feat: enforce public guide eligibility rules`
 - **Checks:** Tests cover every resource/service status combination, `null` and false access, mixed-eligibility services within a resource, and private-field exclusion. Eligibility never grants approval to raw submissions.

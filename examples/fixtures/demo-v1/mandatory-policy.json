@@ -1,0 +1,31 @@
+{
+  "fixtureNotice": "DATOS FICTICIOS — SOLO PARA PRUEBAS. No usar para buscar servicios ni orientar a personas.",
+  "policyId": "demo-v1",
+  "purpose": "Test expectation only; not production approval or an API request option.",
+  "requiredPairs": [
+    {
+      "resourceId": "demo-sis",
+      "serviceId": "social-sis"
+    },
+    {
+      "resourceId": "demo-saier",
+      "serviceId": "social-saier"
+    },
+    {
+      "resourceId": "demo-cuesb",
+      "serviceId": "social-cuesb"
+    }
+  ],
+  "requiredResourceFields": [
+    "name",
+    "location.address",
+    "location.district",
+    "location.latitude",
+    "location.longitude"
+  ],
+  "requiredServiceFields": [
+    "schedule",
+    "accessConditions"
+  ],
+  "eligibility": "Resource and service active/published; service directAccess explicitly true."
+}

@@ -73,3 +73,5 @@ To update dependencies, resolve the reviewed pins in a fresh environment, freeze
 | `tests/` | Service and domain checks |
 
 See the [PRD](PRD.md), [accepted architecture decisions](docs/decisions/001-mvp-architecture-and-contract.md), and [legacy source audit](docs/data/legacy-source-audit.md). The framework setup follows [FastAPI's application documentation](https://fastapi.tiangolo.com/tutorial/first-steps/) and [Pydantic Settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/).
+
+T005's accepted [fictional demonstration fixtures](examples/fixtures/demo-v1/README.md) provide a 40-location/78-service dataset, targeted selection expectations, and invalid inputs. Inspect them with `python -m scripts.demo_fixtures --list` and check their schema outcomes with `python -m scripts.demo_fixtures --check`. These invented records are for development only.
