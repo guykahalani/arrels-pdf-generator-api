@@ -23,7 +23,8 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T002 — Audit reference files and document the Excel mapping
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Audit: [docs/data/legacy-source-audit.md](docs/data/legacy-source-audit.md); all 172 columns: [docs/data/legacy-excel-columns.md](docs/data/legacy-excel-columns.md). Taxonomy refinements and Social Services confirmations remain explicit follow-ups.
 - **Description:** Inspect the workbook, saved questionnaire, annual guide, and challenge PDF in `resources/`. Document sheet/header positions, duplicate and appended columns, category/type mappings, service-specific access fields, additional healthcare locations, coordinate sources, and private fields. Inventory reusable guidance and branding needs from the guide.
 - **Commit message:** `docs: map legacy source fields and import coverage`
 - **Checks:** Mapping uses explicit column identities where headers repeat, identifies unsupported/ambiguous fields, and distinguishes observations from confirmed public information. Documentation contains no copied internal contacts or raw sensitive rows.
