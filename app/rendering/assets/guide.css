@@ -34,10 +34,28 @@ dd { display: inline; }
 .service-types { margin-bottom: 2mm; }
 .guide-footer { margin-top: 7mm; padding-top: 3mm; border-top: 1pt solid #171717; font-size: 10pt; }
 .slogan { font-size: 12pt; font-weight: 700; color: var(--accent); }
-/* Initial print hygiene. Integrated map/page grouping and counters remain T014. */
+/* Integrated guides preserve the map's declared print width and page geometry. */
+.integrated { width: 182mm; }
+.integrated a { color: inherit; text-decoration: underline; }
+.map-navigation { margin: 4mm 0; padding: 3mm 0; border-block: .6pt solid #777; }
+.entry-table { table-layout: fixed; border-collapse: collapse; width: 100%; }
+.entry-table td { padding: 0; vertical-align: top; }
+.entry-table thead { display: table-header-group; break-after: avoid; }
+.entry-context { font-size: 10pt; font-weight: 700; margin: 1mm 0; }
+.integrated .resource-entry { break-inside: avoid; }
+.integrated .service-row, .integrated .location-row, .integrated .detail { break-inside: avoid; }
+.integrated .splittable { break-inside: auto; }
+.entry-table thead h3 { padding-bottom: 2mm; }
+.integrated .location-details { margin-bottom: 2mm; }
+.integrated .service-types { break-after: avoid; }
+.guide-atlas, .atlas-panel + .atlas-panel { break-before: page; }
+.atlas-panel { margin: 0; break-inside: avoid; }
+.atlas-panel figcaption { font-size: 11.5pt; margin: 0 0 3mm; }
+.atlas-panel svg { display: block; width: 180mm; height: auto; }
 h1, h2, h3, h4 { break-after: avoid; }
 p, dd { orphans: 2; widows: 2; }
 @media screen { body { max-width: 182mm; margin: 8mm auto; padding: 0 4mm; } }
+@media screen { body.integrated { max-width: none; padding: 0; } }
 @media print {
   html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

@@ -121,14 +121,15 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T014 — Integrate maps and verify pagination and print quality
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Integrates T012 maps at 180 mm width with the T013 directory, local detail-map links, repeated resource headers, measured print preparation, dynamic page counters and explicit composition/layout failures. Verified: all 376 tests with warnings treated as errors (15 focused integration checks), lint/format/dependency/schema checks, source/wheel builds, offline integrated rendering from the built wheel outside the checkout without optional tools, and documentation links. Twelve fictional PDFs (272 A4 pages) cover personalized/distant mandatory, full, no-match, long-paragraph, crowded/coincident and unbroken-text cases in both color modes. Checks confirm complete source text, short-entry grouping, sequential counters, map markers/panels/credits, embedded fonts, vector maps, no horizontal overflow or browser network requests, and no orphaned section/resource headings or empty pages. Oversized map/header probes reject before export; monochrome PDF pages were visually inspected. See [print-layout guide and physical review checklist](docs/contracts/print-layout.md) and fictional outputs in ignored `outputs/t014-guide/`. Physical printer output has not been verified; the manual checklist remains available. Browser lifecycle/timeouts/concurrency and HTTP integration remain T015–T017.
 - **Description:** Place maps in the template and implement dynamic page numbering, sensible section breaks, and resource grouping. Handle long entries and large guides without clipping, truncating access conditions, orphaning headings, or excessive font shrinking.
 - **Commit message:** `feat: integrate guide maps and robust print pagination`
 - **Checks:** Review small personalized, full-size, long-text, overlapping-marker, and distant-location PDFs. Text is selectable, fonts are embedded, pages remain legible in grayscale, and all entry/map numbers agree. Record a manual print review checklist.
 
 ### T015 — Implement the bounded PDF generation pipeline
 
-- **Status:** blocked by [T014]
+- **Status:** ready to be picked up
 - **Description:** Connect validation, eligibility, filtering, composition, maps, and PDF rendering into one service operation. Bound rendering time and concurrency, clean temporary artifacts on success/failure, and translate renderer/map failures into typed application errors.
 - **Commit message:** `feat: implement bounded PDF generation pipeline`
 - **Checks:** Valid input produces a complete binary PDF; critical prerequisites fail before a misleading partial guide is returned. Timeout and dependency-failure checks verify cleanup and explicit errors. Datasets and PDFs are not persisted by default.

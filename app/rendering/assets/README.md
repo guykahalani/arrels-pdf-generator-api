@@ -19,3 +19,9 @@ The installed package contains all template/font assets. Font bytes are embedded
 as data URLs; rendering never downloads a font. The only Jinja `safe` filter is
 for the bundled CSS/font declarations. Source facts and branding strings are
 autoescaped, and branding's configurable accent is restricted to a hex color.
+
+T014 adds the packaged `pagination.js` for measured print preparation and
+integrates controlled map SVGs. These are the only additional trusted template
+fragments; source text is never evaluated as script. The browser must await
+`window.arrelsPrintReady` before exporting a PDF. See the integrated print
+layout guide for page geometry, failures and renderer requirements.

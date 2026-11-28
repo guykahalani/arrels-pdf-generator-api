@@ -39,7 +39,7 @@ dev = [
 include = ["app", "app.*"]
 
 [tool.setuptools.package-data]
-"app.rendering" = ["assets/*.html", "assets/*.css", "assets/*.ttf", "assets/*.txt", "assets/*.json", "assets/*.md"]
+"app.rendering" = ["assets/*.html", "assets/*.css", "assets/*.js", "assets/*.ttf", "assets/*.txt", "assets/*.json", "assets/*.md"]
 "app.geography" = ["data/*.json", "data/*.geojson.gz", "data/*.txt", "data/*.md"]
 
 [tool.pytest.ini_options]

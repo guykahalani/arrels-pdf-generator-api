@@ -19,6 +19,10 @@ the T012 maps, their references and credits, and checks complete-guide paginatio
 and print quality. T015 adds the bounded generation pipeline; T017 adds downloads.
 This function does not expose a public HTML preview endpoint (P1/T036).
 
+T014's separate [`render_guide_html`](print-layout.md) now integrates the map
+atlas, resource-to-map links and measured print preparation. The text-only
+template review described here retains its marked empty slot.
+
 ## Content and presentation
 
 - Spanish print labels, title, generation date, full/personalized selection

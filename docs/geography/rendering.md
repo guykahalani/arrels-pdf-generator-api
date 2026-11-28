@@ -129,3 +129,7 @@ pagination are separate from these map-only sheets.
 Source timestamps and generation date do not verify real-world positions or
 service availability. All review records are fictional. Production geography,
 publication and branding confirmations remain T029–T030.
+
+T014's [integrated print layout](../contracts/print-layout.md) embeds these
+panels at their full 180 mm width, adds directory references and shared page
+numbering, and records the complete-guide print review checklist.

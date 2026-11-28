@@ -101,3 +101,10 @@ explicit demonstration branding and bundled fonts. Generate fictional HTML
 reviews with `python -m scripts.review_template`; `--pdf` adds optional browser
 review PDFs. The template visibly marks its empty map slot; map integration and
 complete-guide pagination remain T014.
+
+T014's accepted [integrated guide layout](docs/contracts/print-layout.md)
+combines the directory and map atlas with detail-map links, repeated
+resource headings for long entries, and dynamic page numbering. Generate
+fictional review guides with `python -m scripts.review_guide --pdf` using the
+optional T006 browser environment. Production PDF orchestration and the HTTP
+download endpoint remain T015–T017.

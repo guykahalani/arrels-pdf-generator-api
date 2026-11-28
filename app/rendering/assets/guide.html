@@ -9,8 +9,15 @@
   <style>@page { @top-left { content: 'DATOS FICTICIOS — SOLO PARA PRUEBAS';
     font-family: 'Noto Sans', sans-serif; font-size: 8pt; color: #171717; } }</style>
   {% endif %}
+  {% if atlas %}
+  <style>@page {
+    @top-right { content: 'Guía de recursos · Barcelona'; font: 8pt 'Noto Sans'; color: #171717; }
+    @bottom-right { content: 'Página ' counter(page) ' de ' counter(pages);
+      font: 9pt 'Noto Sans'; color: #171717; }
+  }</style>
+  {% endif %}
 </head>
-<body class="{{ document.color_mode }}{% if branding.demonstration %} demonstration{% endif %}"
+<body class="{{ document.color_mode }}{% if branding.demonstration %} demonstration{% endif %}{% if atlas %} integrated{% endif %}"
       style="--brand-accent: {{ branding.accent_color }}">
 {% macro source(value) -%}
 <span class="source" lang="{{ document.content_language }}">{{ value }}</span>
@@ -45,19 +52,30 @@
   {% if document.no_matches_notice %}
   <aside class="no-matches"><p>{{ document.no_matches_notice }}</p></aside>
   {% endif %}
+  {% if atlas %}
+  <nav class="map-navigation" aria-label="Mapas de ubicaciones">
+    <p><strong>Mapas de ubicaciones al final de la guía.</strong>
+    Cada ficha indica su mapa de detalle. El número del recurso coincide en las fichas y los mapas.</p>
+    <a href="#guide-atlas">Consultar los mapas</a>
+  </nav>
+  {% else %}
   <figure id="guide-map-slot" class="map-slot" aria-labelledby="map-caption">
     <figcaption id="map-caption">Mapa de ubicaciones</figcaption>
     <p class="draft-notice">VISTA DE PLANTILLA — MAPA PENDIENTE</p>
     <p>Los números de las entradas identifican las ubicaciones en el mapa.</p>
   </figure>
+  {% endif %}
   {% for section in document.sections %}
   <section class="service-section{% if section.category == 'social_services' %} social-services{% endif %}"
            aria-labelledby="section-{{ loop.index }}">
     <h2 id="section-{{ loop.index }}">{{ section.title }}</h2>
     {% for entry in section.entries %}
     <article class="resource-entry">
+      {% if atlas %}<table class="entry-table" role="presentation"><thead><tr><td>
+      <p class="entry-context">{{ section.title }} · <a href="#atlas-{{ map_references[entry.resource_id] }}">Mapa {{ map_references[entry.resource_id] }}</a></p>{% endif %}
       <h3><span class="map-number" aria-label="Número en el mapa {{ entry.map_number }}">{{ entry.map_number }}</span>
         {{ source(entry.name) }}</h3>
+      {% if atlas %}</td></tr></thead><tbody><tr class="location-row"><td>{% endif %}
       <dl class="location-details">
         {{ detail('Dirección', entry.location.address) }}
         <div class="detail"><dt>Distrito</dt><dd>{{ districts[entry.location.district] }}</dd></div>
@@ -69,7 +87,9 @@
         {{ detail('Web pública', entry.public_contact.website) }}
         {% endif %}
       </dl>
+      {% if atlas %}</td></tr>{% endif %}
       {% for service in entry.services %}
+      {% if atlas %}<tr class="service-row"><td>{% endif %}
       <section class="service">
         <h4>{% if service.name is not none %}{{ source(service.name) }}{% else %}{{ section.title }}{% endif %}</h4>
         {% if service.types %}<p class="service-types">{% for type in service.types %}{{ service_types[type] }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
@@ -93,16 +113,29 @@
           {{ detail('Observaciones', service.observations) }}
         </dl>
       </section>
+      {% if atlas %}</td></tr>{% endif %}
       {% endfor %}
+      {% if atlas %}</tbody></table>{% endif %}
     </article>
     {% endfor %}
   </section>
   {% endfor %}
+  {% if atlas %}
+  <section id="guide-atlas" class="guide-atlas" aria-label="Mapas de ubicaciones">
+    {% for panel in atlas.panels %}
+    <figure id="atlas-{{ panel.id }}" class="atlas-panel">
+      <figcaption>Mapas de ubicaciones · {{ 'Vista general' if panel.kind == 'overview' else 'Detalle ' ~ panel.id }}</figcaption>
+      {{ panel.svg | safe }}
+    </figure>
+    {% endfor %}
+  </section>
+  {% endif %}
 </main>
 <footer class="guide-footer">
   <p class="slogan">{{ branding.slogan }}</p>
   <p>La fecha de generación no implica que la información de cada recurso se haya revisado en esa fecha.</p>
-  <p class="draft-notice">Vista de plantilla · documento pendiente de mapa.</p>
+  {% if not atlas %}<p class="draft-notice">Vista de plantilla · documento pendiente de mapa.</p>{% endif %}
 </footer>
+{% if atlas %}<script>{{ pagination_script | safe }}</script>{% endif %}
 </body>
 </html>
