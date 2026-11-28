@@ -97,21 +97,22 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T011 — Build the source-independent document composition model
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Includes immutable document models, deterministic sections/entries/map numbers, resource-ID location identity, complete selected public details, Spanish selection summaries/no-match notice, and a once-read injectable Europe/Madrid generation clock. Verified: all 316 tests with warnings treated as errors (31 focused composition tests), lint/format checks, schema-artifact consistency, and diff whitespace checks. Fictional review JSON samples generated locally in ignored `outputs/t011-personalized.json` and `outputs/t011-no-matches.json`. See [composition guide](docs/contracts/composition.md). Map/template rendering and pipeline/API integration remain subsequent tasks.
 - **Description:** Convert selected services into ordered sections, entries, map locations, selection summaries, and the no-matches notice. Assign deterministic map numbers shared by services at the same physical location. Carry approved wording, schedules, access conditions, public contacts, appointment/women/pet notes, and generation date into the model.
 - **Commit message:** `feat: compose guide sections and shared map identifiers`
 - **Checks:** Multiple services and categories at one location use the same number; separate physical locations remain distinct. Ordering and dates are reproducible under an injected clock, approved text is preserved, and empty sections are omitted.
 
 ### T012 — Render complete, legible geographical maps
 
-- **Status:** blocked by [T007], [T011]
+- **Status:** ready to be picked up
 - **Description:** Render dynamic numbered locations with usable bounds, navigation context, legend, and attribution. Handle adjacent/overlapping markers and distant mandatory locations with an overview, inset, or additional map where necessary. Validate every included location against supported geography.
 - **Commit message:** `feat: render printable maps for all selected locations`
 - **Checks:** Every document map ID is locatable without misleading displacement. Nearby and distant fixtures remain readable in monochrome; invalid coordinates, unavailable map assets, or uncovered locations fail explicitly instead of dropping markers.
 
 ### T013 — Implement the default A4 document template
 
-- **Status:** blocked by [T006], [T011]
+- **Status:** ready to be picked up
 - **Description:** Build the HTML/CSS template using the composition model: header, generation date, selection/full-guide summary, map slot, thematic entries, mandatory Social Services, slogan, and footer. Use configurable branding with clearly labeled demonstration assets until official assets are confirmed.
 - **Commit message:** `feat: add accessible A4 guide template`
 - **Checks:** Spanish labels preserve approved source content without automatic translation. Entries include practical details; no recipient information appears. Typography targets 11–12 pt, margins are at least 12 mm, and colors/icons do not carry meaning alone.

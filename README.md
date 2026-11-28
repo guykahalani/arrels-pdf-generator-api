@@ -85,3 +85,5 @@ T008's accepted [public eligibility module](docs/contracts/eligibility.md) retai
 T009's accepted [mandatory Social Services validator](docs/contracts/mandatory-services.md) checks every server-configured pair before selection and reports absent or invalid mandatory records through safe field diagnostics. The fictional `demo-v1` policy must be selected explicitly; API integration remains a subsequent task.
 
 T010's accepted [service/district selection](docs/contracts/filtering.md) combines mandatory validation, public eligibility, and service-level filtering, retaining eligible Social Services and signaling zero ordinary matches for later document composition.
+
+T011's accepted [document composition model](docs/contracts/composition.md) provides ordered thematic entries and map locations with shared numbers, Spanish selection summaries/no-match text, preserved public details, and an injectable Madrid generation date. Map/template rendering remains subsequent work.
