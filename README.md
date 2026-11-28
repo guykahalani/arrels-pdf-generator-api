@@ -1,0 +1,72 @@
+# Arrels Street Guide API
+
+Standalone service for generating printable street guides from approved resource snapshots. This is the **T003 scaffold**: only health and API documentation are implemented. PDF generation, Excel normalization, canonical dataset schemas, production controls, and Docker packaging are later tasks in [TASKS.md](TASKS.md).
+
+## Local setup
+
+Use **Python 3.14**. The scaffold was verified on macOS arm64; compatibility with other Python versions and the eventual PDF/GIS stack has not been established. Check your interpreter: the system `python3` may be an older version. No database, map API, or rendering system libraries are needed for this scaffold.
+
+From the repository root:
+
+```sh
+python3.14 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.lock
+python -m pip install --no-build-isolation --no-deps -e .
+cp .env.example .env
+python -m uvicorn app.main:create_app --factory --reload --host 127.0.0.1 --port 8000
+```
+
+On this workspace's Mac, `python3.14` is available at `/opt/homebrew/bin/python3.14`. Stop the server with Ctrl+C. The editable install makes local source changes available without reinstalling.
+
+Open [interactive documentation](http://127.0.0.1:8000/docs), or check the endpoints:
+
+```sh
+curl --fail http://127.0.0.1:8000/health
+curl --fail http://127.0.0.1:8000/openapi.json
+```
+
+`/health` returns `{"status":"ok"}`. It checks process liveness, not PDF/map readiness or data approval. Swagger UI at `/docs` uses FastAPI's default externally hosted browser assets; viewing that UI needs internet access. The JSON schema at `/openapi.json` and health endpoint can be used locally without those assets.
+
+## Configuration
+
+Settings load from `.env` in the working directory, with process environment variables taking precedence. The example file contains no secrets. Do not commit local `.env` files.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `ARRELS_ENVIRONMENT` | `development` | Accepts `development` or `test`. Production mode is deliberately unsupported until its required configuration and access controls exist. |
+| `ARRELS_DOCS_ENABLED` | `true` | Enables `/docs` and `/openapi.json`; setting it to `false` disables both. |
+
+The host and port are Uvicorn command-line options. Unknown environment modes and invalid boolean settings fail during application creation. There is no database configuration or source dataset loading at startup.
+
+Private source files belong in ignored `resources/` or `private-data/`; local generated documents belong in ignored `outputs/`, and temporary artifacts in ignored `tmp/`. Ignore rules are a convenience: review staged files before committing. Reviewed fictional fixtures and example PDFs will be added explicitly in later tasks.
+
+## Checks and dependency updates
+
+```sh
+python -m pytest
+python -m ruff check .
+python -m ruff format --check .
+python -m pip check
+python -m build --no-isolation
+```
+
+The smoke suite checks health, documentation/schema availability, environment precedence, disabling docs, and invalid configuration. It uses in-process HTTP requests and does not need a listening server or database. The test dependency follows [Starlette's supported HTTP client](https://starlette.dev/testclient/).
+
+Direct runtime and development dependencies are pinned in `pyproject.toml`. `requirements.lock` captures the resolved runtime dependency tree; `requirements-dev.lock` includes that tree plus test/lint/build tools. They are pip-compatible version snapshots, not hash-verified lockfiles, resolved on Python 3.14/macOS arm64. Install the lockfiles for repeatable dependency versions. Installing `.[dev]` alone can resolve different transitive versions.
+
+To update dependencies, resolve the reviewed pins in a fresh environment, freeze runtime dependencies into `requirements.lock` before installing development tools, then freeze the combined environment into `requirements-dev.lock`. Exclude the editable project entry from snapshots. Re-run the checks above and review both lockfiles. The exact build backend is pinned in `pyproject.toml` and included in the development snapshot.
+
+## Code boundaries and references
+
+| Path | Responsibility |
+| --- | --- |
+| `app/main.py`, `app/core/` | Application factory and local settings |
+| `app/api/` | HTTP endpoints and transport models |
+| `app/adapters/` | Legacy/source-specific normalization |
+| `app/models/` | Future canonical and candidate schemas |
+| `app/domain/` | Pure eligibility, filtering, and composition logic |
+| `app/rendering/` | Future geographical maps and PDF rendering |
+| `tests/` | Service and domain checks |
+
+See the [PRD](PRD.md), [accepted architecture decisions](docs/decisions/001-mvp-architecture-and-contract.md), and [legacy source audit](docs/data/legacy-source-audit.md). The framework setup follows [FastAPI's application documentation](https://fastapi.tiangolo.com/tutorial/first-steps/) and [Pydantic Settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/).

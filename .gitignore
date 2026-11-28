@@ -1,1 +1,24 @@
-/resources
+/resources/
+
+# Python environments, caches, and packaging output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local settings and private data; commit only reviewed fictional examples
+.env
+.env.*
+!.env.example
+/private-data/
+/outputs/
+/tmp/
+*.log
+.DS_Store

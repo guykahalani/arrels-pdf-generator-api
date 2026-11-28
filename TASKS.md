@@ -1,6 +1,6 @@
 # Arrels implementation tasks
 
-Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace contains the PRD, four reference files in `resources/`, and a Git repository; no application scaffold exists yet.
+Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace contains the PRD, four reference files in `resources/`, a Git repository, and the accepted T003 application scaffold.
 
 ## Workflow
 
@@ -31,14 +31,15 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T003 — Scaffold the standalone service and development tooling
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Scaffold includes `/health`, `/docs`, settings, pinned dependencies, and [local setup instructions](README.md). Verified on Python 3.14: five smoke checks (warnings treated as errors), lint/format checks, dependency consistency, source/wheel builds, and live health/docs/OpenAPI responses from a clean wheel installation outside the source checkout. No later task has been started.
 - **Description:** Create the agreed API project structure, dependency configuration, test setup, environment configuration, and basic run instructions. Implement `/health` and `/docs`; keep adapters, domain rules, and rendering in separate modules. Add ignore rules for environments, temporary files, and private input/output artifacts.
 - **Commit message:** `chore: scaffold standalone guide API`
 - **Checks:** A clean local setup can start the service, load OpenAPI documentation, and pass a health smoke check. The service requires no database. Git initialization, committing, and pushing remain manual.
 
 ### T004 — Implement the versioned JSON contract and diagnostics
 
-- **Status:** blocked by [T001], [T003]
+- **Status:** ready to be picked up
 - **Description:** Implement dataset, resource, service, filter, options, and error schemas. Define a separate candidate/diagnostic contract that can represent incomplete Excel normalization results without presenting them as valid generation input. Define ID uniqueness rules and validate coordinates, dates, categories, districts, supported languages/options, and required fields.
 - **Commit message:** `feat: define canonical guide schemas and validation errors`
 - **Checks:** Unknown access values remain `null`; malformed data receives field-level diagnostics; missing/invalid location or schedule data cannot silently become render-ready. Contract examples and critical validation tests cover valid and invalid payloads.
