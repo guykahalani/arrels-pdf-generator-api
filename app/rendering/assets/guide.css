@@ -1,0 +1,43 @@
+@page { size: A4 portrait; margin: 14mm; }
+* { box-sizing: border-box; }
+html { background: white; color: #171717; font-family: 'Noto Sans', sans-serif; }
+body { margin: 0; font-size: 11.5pt; line-height: 1.4; }
+body.monochrome { --accent: #171717; }
+body.color { --accent: var(--brand-accent); }
+h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
+h1 { font-size: 24pt; line-height: 1.15; margin: 6mm 0 4mm; }
+h2 { font-size: 16pt; line-height: 1.2; color: var(--accent); margin: 6mm 0 3mm; }
+h3 { font-size: 12pt; line-height: 1.4; margin-bottom: 2mm; }
+h4 { font-size: 11.5pt; margin-bottom: 1mm; }
+p + p { margin-top: 2mm; }
+.guide-header { display: flex; align-items: start; justify-content: space-between; gap: 5mm; }
+.wordmark { font-size: 19pt; font-weight: 700; letter-spacing: .08em; }
+.brand-caption { font-size: 9pt; }
+.generation-date { text-align: right; font-size: 10pt; }
+time { font-weight: 700; font-size: 11.5pt; }
+.demo-notice { border: 1pt solid #171717; padding: 3mm; margin-bottom: 5mm; }
+.demo-notice p { font-size: 10pt; }
+.selection h2 { font-size: 12pt; margin: 0 0 1mm; color: #171717; }
+.no-matches { border-left: 3pt solid #171717; padding-left: 3mm; margin-top: 4mm; }
+.map-slot { border: 1pt dashed #555; padding: 5mm; margin: 5mm 0; min-height: 32mm; }
+figcaption { font-weight: 700; margin-bottom: 2mm; }
+.draft-notice { font-weight: 700; font-size: 10pt; }
+.resource-entry { border-top: .6pt solid #888; padding-top: 3mm; margin-bottom: 5mm; }
+.map-number { display: inline-block; min-width: 7mm; padding: .4mm 1.3mm; margin-right: 1.5mm; border: 1.2pt solid #171717;
+  border-radius: 4mm; text-align: center; font-weight: 700; color: #171717; background: white; }
+.detail { margin-bottom: 1.5mm; }
+dt { display: inline; font-weight: 700; }
+dt::after { content: ': '; }
+dd { display: inline; }
+.source { white-space: pre-wrap; overflow-wrap: anywhere; }
+.service { margin: 3mm 0 0 4mm; padding-left: 3mm; border-left: 1pt solid #999; }
+.service-types { margin-bottom: 2mm; }
+.guide-footer { margin-top: 7mm; padding-top: 3mm; border-top: 1pt solid #171717; font-size: 10pt; }
+.slogan { font-size: 12pt; font-weight: 700; color: var(--accent); }
+/* Initial print hygiene. Integrated map/page grouping and counters remain T014. */
+h1, h2, h3, h4 { break-after: avoid; }
+p, dd { orphans: 2; widows: 2; }
+@media screen { body { max-width: 182mm; margin: 8mm auto; padding: 0 4mm; } }
+@media print {
+  html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

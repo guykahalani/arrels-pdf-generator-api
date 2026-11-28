@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ branding.title }} · {{ document.generation_date_label }}</title>
+  <style>{{ stylesheet | safe }}</style>
+  {% if branding.demonstration %}
+  <style>@page { @top-left { content: 'DATOS FICTICIOS — SOLO PARA PRUEBAS';
+    font-family: 'Noto Sans', sans-serif; font-size: 8pt; color: #171717; } }</style>
+  {% endif %}
+</head>
+<body class="{{ document.color_mode }}{% if branding.demonstration %} demonstration{% endif %}"
+      style="--brand-accent: {{ branding.accent_color }}">
+{% macro source(value) -%}
+<span class="source" lang="{{ document.content_language }}">{{ value }}</span>
+{%- endmacro %}
+{% macro detail(label, value) -%}
+{% if value is not none %}
+<div class="detail"><dt>{{ label }}</dt><dd>{{ source(value) }}</dd></div>
+{% endif %}
+{%- endmacro %}
+{% macro answer(value) -%}
+{{ 'Sí' if value is true else 'No' if value is false else 'No consta' }}
+{%- endmacro %}
+{% if branding.demonstration %}
+<aside class="demo-notice" aria-label="Aviso de demostración">
+  <strong>DATOS FICTICIOS — SOLO PARA PRUEBAS</strong>
+  <p>No usar para buscar servicios ni orientar a personas. Marca de demostración; no oficial.</p>
+</aside>
+{% endif %}
+<header class="guide-header">
+  <div class="brand"><p class="wordmark">{{ branding.name }}</p>
+  {% if branding.demonstration %}<p class="brand-caption">Marca de demostración · no oficial</p>{% endif %}</div>
+  <p class="generation-date">Fecha de generación<br>
+    <time datetime="{{ document.generation_date.isoformat() }}">{{ document.generation_date_label }}</time>
+  </p>
+</header>
+<main>
+  <h1>{{ branding.title }}</h1>
+  <section class="selection" aria-label="Selección de la guía">
+    <h2>{{ 'Guía completa' if document.summary.mode == 'full' else 'Guía personalizada' }}</h2>
+    <p>{{ document.summary.text }}</p>
+  </section>
+  {% if document.no_matches_notice %}
+  <aside class="no-matches"><p>{{ document.no_matches_notice }}</p></aside>
+  {% endif %}
+  <figure id="guide-map-slot" class="map-slot" aria-labelledby="map-caption">
+    <figcaption id="map-caption">Mapa de ubicaciones</figcaption>
+    <p class="draft-notice">VISTA DE PLANTILLA — MAPA PENDIENTE</p>
+    <p>Los números de las entradas identifican las ubicaciones en el mapa.</p>
+  </figure>
+  {% for section in document.sections %}
+  <section class="service-section{% if section.category == 'social_services' %} social-services{% endif %}"
+           aria-labelledby="section-{{ loop.index }}">
+    <h2 id="section-{{ loop.index }}">{{ section.title }}</h2>
+    {% for entry in section.entries %}
+    <article class="resource-entry">
+      <h3><span class="map-number" aria-label="Número en el mapa {{ entry.map_number }}">{{ entry.map_number }}</span>
+        {{ source(entry.name) }}</h3>
+      <dl class="location-details">
+        {{ detail('Dirección', entry.location.address) }}
+        <div class="detail"><dt>Distrito</dt><dd>{{ districts[entry.location.district] }}</dd></div>
+        {{ detail('Cómo llegar', entry.location.directions) }}
+        {{ detail('Enlace de ubicación', entry.location.google_maps_url) }}
+        {% if entry.public_contact %}
+        {{ detail('Teléfono público', entry.public_contact.phone) }}
+        {{ detail('Correo público', entry.public_contact.email) }}
+        {{ detail('Web pública', entry.public_contact.website) }}
+        {% endif %}
+      </dl>
+      {% for service in entry.services %}
+      <section class="service">
+        <h4>{% if service.name is not none %}{{ source(service.name) }}{% else %}{{ section.title }}{% endif %}</h4>
+        {% if service.types %}<p class="service-types">{% for type in service.types %}{{ service_types[type] }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+        <dl>
+          {{ detail('Horario', service.schedule) }}
+          {{ detail('Condiciones de acceso', service.access_conditions) }}
+          {% if service.appointment %}
+          <div class="detail"><dt>Requiere cita previa</dt><dd>{{ answer(service.appointment.required) }}</dd></div>
+          {{ detail('Instrucciones para la cita', service.appointment.instructions) }}
+          {% endif %}
+          {% if service.women %}
+          <div class="detail"><dt>Servicio específico para mujeres</dt><dd>{{ answer(service.women.dedicated_service) }}</dd></div>
+          {{ detail('Información para mujeres', service.women.details) }}
+          {{ detail('Horario específico para mujeres', service.women.schedule) }}
+          {% endif %}
+          {% if service.pets %}
+          <div class="detail"><dt>Se admiten animales de compañía</dt><dd>{{ answer(service.pets.allowed) }}</dd></div>
+          {{ detail('Información sobre animales', service.pets.details) }}
+          {{ detail('Horario para animales', service.pets.schedule) }}
+          {% endif %}
+          {{ detail('Observaciones', service.observations) }}
+        </dl>
+      </section>
+      {% endfor %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</main>
+<footer class="guide-footer">
+  <p class="slogan">{{ branding.slogan }}</p>
+  <p>La fecha de generación no implica que la información de cada recurso se haya revisado en esa fecha.</p>
+  <p class="draft-notice">Vista de plantilla · documento pendiente de mapa.</p>
+</footer>
+</body>
+</html>

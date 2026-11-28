@@ -113,14 +113,15 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T013 — Implement the default A4 document template
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Adds the packaged Jinja2 A4 template, explicit configurable demonstration branding, licensed local Noto Sans fonts, Spanish labels with untouched source facts, all public practical details, and a visibly unfinished map slot. Verified: all 361 tests with warnings treated as errors (14 focused template checks), lint/format/dependency/schema checks, source/wheel builds, offline rendering from the built wheel outside the checkout without optional tools, copied font/license consistency, and documentation links. Eight fictional template-only PDFs (80 A4 pages) preserve all source details and embedded fonts, have no horizontal overflow or browser network requests, and carry a fictional-data notice on every page. Personalized/mandatory-only/full/long-content cases pass in color and monochrome; the personalized monochrome preview was visually inspected. See [template guide](docs/contracts/template.md) and fictional review artifacts in ignored `outputs/t013-template/`. Map integration, page numbering and robust complete-guide pagination remain T014; no HTTP endpoint or production PDF pipeline was added.
 - **Description:** Build the HTML/CSS template using the composition model: header, generation date, selection/full-guide summary, map slot, thematic entries, mandatory Social Services, slogan, and footer. Use configurable branding with clearly labeled demonstration assets until official assets are confirmed.
 - **Commit message:** `feat: add accessible A4 guide template`
 - **Checks:** Spanish labels preserve approved source content without automatic translation. Entries include practical details; no recipient information appears. Typography targets 11–12 pt, margins are at least 12 mm, and colors/icons do not carry meaning alone.
 
 ### T014 — Integrate maps and verify pagination and print quality
 
-- **Status:** blocked by [T013]
+- **Status:** ready to be picked up
 - **Description:** Place maps in the template and implement dynamic page numbering, sensible section breaks, and resource grouping. Handle long entries and large guides without clipping, truncating access conditions, orphaning headings, or excessive font shrinking.
 - **Commit message:** `feat: integrate guide maps and robust print pagination`
 - **Checks:** Review small personalized, full-size, long-text, overlapping-marker, and distant-location PDFs. Text is selectable, fonts are embedded, pages remain legible in grayscale, and all entry/map numbers agree. Record a manual print review checklist.

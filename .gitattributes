@@ -1,0 +1,2 @@
+# Preserve the verbatim third-party license, including upstream trailing spaces.
+app/rendering/assets/NotoSans-OFL.txt -whitespace

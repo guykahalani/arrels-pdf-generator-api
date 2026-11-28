@@ -94,3 +94,10 @@ with unchanged guide numbers, true-position callouts, navigation context and
 attribution. Generate fictional review artifacts with `python -m scripts.review_maps`;
 the optional `--pdf` flag uses T006's browser tools for map-only A4 review sheets.
 The guide template, integrated PDF pipeline and download endpoint remain later tasks.
+
+T013's accepted [A4 document template](docs/contracts/template.md)
+renders the composition model with Spanish labels, preserved source details,
+explicit demonstration branding and bundled fonts. Generate fictional HTML
+reviews with `python -m scripts.review_template`; `--pdf` adds optional browser
+review PDFs. The template visibly marks its empty map slot; map integration and
+complete-guide pagination remain T014.
