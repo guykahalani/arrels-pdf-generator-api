@@ -80,4 +80,6 @@ T006's accepted [map/PDF experiment](experiments/map_pdf/README.md) includes pri
 
 T007's accepted [offline geography bundle](docs/geography/README.md) packages official district geometry, unmarked map context, source/license notices, district lookup and coverage diagnostics. Its geometry/projection dependencies are included in the ordinary runtime. Inspect the bundle and fixtures with `python -m scripts.check_geography`; no map API or database is contacted.
 
-T008's accepted [public eligibility module](docs/contracts/eligibility.md) retains active, published resources and services with explicit direct access, and copies approved fields into a separate immutable public model. Mandatory-set validation and request filtering remain subsequent tasks.
+T008's accepted [public eligibility module](docs/contracts/eligibility.md) retains active, published resources and services with explicit direct access, and copies approved fields into a separate immutable public model. Run mandatory-set validation before this projection; request filtering remains a subsequent task.
+
+T009's accepted [mandatory Social Services validator](docs/contracts/mandatory-services.md) checks every server-configured pair before selection and reports absent or invalid mandatory records through safe field diagnostics. The fictional `demo-v1` policy must be selected explicitly; request filtering and API integration remain subsequent tasks.

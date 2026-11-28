@@ -38,9 +38,10 @@ allowed public text field. Import privacy and production content confirmation
 remain T021/T029 work.
 
 This result is an internal public projection, not a complete guide or a new
-version of the wire contract. It can be empty. Mandatory-set checks (T009),
-service/district filters (T010), geography checks, and document composition
-remain separate stages. The mixed fixture yields six resources/twelve services
+version of the wire contract. It can be empty. Run the separate
+[mandatory-set check](mandatory-services.md) on canonical input before this
+projection. Service/district filters (T010), geography checks, and document
+composition remain separate stages. The mixed fixture yields six resources/twelve services
 here; the narrower personalized selection stored in the fixtures applies only
 after the later filtering stage.
 

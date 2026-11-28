@@ -81,14 +81,15 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T009 — Validate the complete mandatory Social Services block
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Includes immutable server policy configuration, an explicitly selected fictional demo policy, complete exact-pair validation before projection/selection, and safe missing/invalid record diagnostics. Verified: all 241 tests with warnings treated as errors (36 focused mandatory-policy tests), lint/format checks, schema-artifact consistency, and diff whitespace checks. See [mandatory validation guide](docs/contracts/mandatory-services.md). Request filtering, HTTP integration, and production policy confirmation remain subsequent tasks.
 - **Description:** Implement the explicit mandatory-set policy agreed in T001, using fictional identifiers for the demonstration. Check completeness, eligibility, and required public details before generation, including for pre-filtered caller snapshots. Return actionable missing/invalid-record diagnostics.
 - **Commit message:** `feat: enforce complete mandatory Social Services input`
 - **Checks:** Tests reject missing, incomplete, inactive, unpublished, or referral-only mandatory services. A single Social Services record does not satisfy a larger configured set. The renderer never fetches absent records or treats demonstration policy as Arrels confirmation.
 
 ### T010 — Implement service and district filtering
 
-- **Status:** blocked by [T009]
+- **Status:** ready to be picked up
 - **Description:** Select services using OR across category/type alternatives, OR across districts, and AND between service and district criteria. Treat empty/omitted dimensions as unrestricted, retain eligible Social Services regardless of filters, and remove unrelated services from included resources.
 - **Commit message:** `feat: filter guide services and preserve Social Services`
 - **Checks:** Pure domain tests cover the PRD example, full guides, empty filters, bundled services, and zero ordinary matches. Mandatory services never bypass eligibility checks.
@@ -132,7 +133,7 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T016 — Expose request validation and consistent HTTP errors
 
-- **Status:** blocked by [T004], [T009], [T010]
+- **Status:** blocked by [T010]
 - **Description:** Implement `POST /v1/guides/validate` using the generation request and domain prerequisites, without rendering. Standardize error bodies and status mappings for malformed requests, oversized inputs, unsupported media, invalid data, rendering failures, and unavailable dependencies.
 - **Commit message:** `feat: expose guide validation and consistent API errors`
 - **Checks:** Endpoint tests verify actionable codes and field paths, including `MISSING_SOCIAL_SERVICES`, and the documented 400/413/415/422/500/503 semantics where applicable. Validation and generation use the same domain prerequisites; runtime rendering can still fail separately.

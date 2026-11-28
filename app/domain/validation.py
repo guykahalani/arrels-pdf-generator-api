@@ -1,4 +1,4 @@
-"""Schema-only validation; eligibility and mandatory policy are separate later steps."""
+"""Schema-only validation; eligibility and mandatory policy are separate pipeline steps."""
 
 from pydantic import ValidationError
 
