@@ -73,21 +73,22 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T008 — Enforce resource and service publication eligibility
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Includes pure resource/service eligibility, immutable public-field projections, and 117 focused tests covering all 108 status/access combinations, mixed/full fixtures, preservation of public details, and exclusion of nested private source fields. Verified: all 205 tests with warnings treated as errors, lint/format checks, schema-artifact consistency, and diff whitespace checks. See [eligibility guide](docs/contracts/eligibility.md). Mandatory policy, request filtering, and API/rendering integration remain subsequent tasks.
 - **Description:** Implement pure eligibility rules requiring both resources and services to be active and published, with service direct access explicitly `true`. Use public-field allowlists and exclude private source metadata from the document-facing model.
 - **Commit message:** `feat: enforce public guide eligibility rules`
 - **Checks:** Tests cover every resource/service status combination, `null` and false access, mixed-eligibility services within a resource, and private-field exclusion. Eligibility never grants approval to raw submissions.
 
 ### T009 — Validate the complete mandatory Social Services block
 
-- **Status:** blocked by [T008]
+- **Status:** ready to be picked up
 - **Description:** Implement the explicit mandatory-set policy agreed in T001, using fictional identifiers for the demonstration. Check completeness, eligibility, and required public details before generation, including for pre-filtered caller snapshots. Return actionable missing/invalid-record diagnostics.
 - **Commit message:** `feat: enforce complete mandatory Social Services input`
 - **Checks:** Tests reject missing, incomplete, inactive, unpublished, or referral-only mandatory services. A single Social Services record does not satisfy a larger configured set. The renderer never fetches absent records or treats demonstration policy as Arrels confirmation.
 
 ### T010 — Implement service and district filtering
 
-- **Status:** blocked by [T008], [T009]
+- **Status:** blocked by [T009]
 - **Description:** Select services using OR across category/type alternatives, OR across districts, and AND between service and district criteria. Treat empty/omitted dimensions as unrestricted, retain eligible Social Services regardless of filters, and remove unrelated services from included resources.
 - **Commit message:** `feat: filter guide services and preserve Social Services`
 - **Checks:** Pure domain tests cover the PRD example, full guides, empty filters, bundled services, and zero ordinary matches. Mandatory services never bypass eligibility checks.

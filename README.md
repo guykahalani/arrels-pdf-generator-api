@@ -79,3 +79,5 @@ T005's accepted [fictional demonstration fixtures](examples/fixtures/demo-v1/REA
 T006's accepted [map/PDF experiment](experiments/map_pdf/README.md) includes printable samples, an offline OSM vector snapshot, licensed fonts, and measured results. It uses the optional `requirements-spike.lock` environment; ordinary API development does not require Chromium or WeasyPrint. The [accepted decision](docs/decisions/002-map-pdf-feasibility.md) selects Chromium and records the remaining production work.
 
 T007's accepted [offline geography bundle](docs/geography/README.md) packages official district geometry, unmarked map context, source/license notices, district lookup and coverage diagnostics. Its geometry/projection dependencies are included in the ordinary runtime. Inspect the bundle and fixtures with `python -m scripts.check_geography`; no map API or database is contacted.
+
+T008's accepted [public eligibility module](docs/contracts/eligibility.md) retains active, published resources and services with explicit direct access, and copies approved fields into a separate immutable public model. Mandatory-set validation and request filtering remain subsequent tasks.
