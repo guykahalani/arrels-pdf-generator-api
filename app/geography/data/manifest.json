@@ -1,0 +1,53 @@
+{
+  "version": "barcelona-2026-11-28.1",
+  "coverageWgs84": [
+    1.97,
+    41.28,
+    2.31,
+    41.51
+  ],
+  "boundaryToleranceMeters": 0.5,
+  "districtSource": {
+    "publisher": "Ajuntament de Barcelona / CartoBCN",
+    "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/808daafa-d9ce-48c0-925a-fa5afdb1ed41/resource/cd800462-f326-429f-a67a-c69b7fc4c50a/download",
+    "downloadFormat": "ZIP containing two GeoJSON files",
+    "catalogUrl": "https://opendata-ajuntament.barcelona.cat/data/en/dataset/20170706-districtes-barris",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "distributionLastModified": "2021-12-01T08:50:10.383187",
+    "archiveSha256": "96fd6b591e17e537bdaf3dc97bbfd9c1aef1bedcbbe871942cbd2c7f8746e96a",
+    "modifications": "Selected ten district polygons, municipal boundary, and twelve label points; canonical IDs added; native polygon coordinates preserved; label coordinates reprojected to WGS84."
+  },
+  "basemapSource": {
+    "publisher": "OpenStreetMap contributors via BBBike",
+    "url": "https://download.bbbike.org/osm/bbbike/Barcelona/Barcelona.osm.pbf",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "osmBaseTimestamp": "2026-11-21T00:00:00Z",
+    "pbfSha256": "c27666a7f52c65df5120aa823779f9133872b5b2dd564a0cbffbe86bff146b79",
+    "featureCount": 47734,
+    "modifications": "Selected whole intersecting ways and named nodes; public tags reduced; original WGS84 coordinates; park outlines retained as lines, no inferred fills."
+  },
+  "attribution": [
+    "© OpenStreetMap contributors — ODbL 1.0 — https://www.openstreetmap.org/copyright",
+    "Districts: Ajuntament de Barcelona / CartoBCN — CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
+    "Source: https://opendata-ajuntament.barcelona.cat/data/en/dataset/20170706-districtes-barris — selected geometry, added IDs, reprojected label points."
+  ],
+  "topologyAudit": {
+    "districtCount": 10,
+    "officialLabelPointCount": 12,
+    "allSourceDistrictsValid": true,
+    "lookupCrs": "EPSG:25831",
+    "districtUnionCitySymmetricDifferenceSquareMeters": 1681.1990902570465,
+    "districtTotalAreaSquareMeters": 101702155.14117245,
+    "citySourceAreaSquareMeters": 101702175.1005423,
+    "topologyPolicy": "Retain original valid geometries; no snapping, repair, simplification, or forced partition."
+  },
+  "sha256": {
+    "districts.json": "4705bdfcfbe761e0e7ff2a0c754637ea4af68306f93b636051de9f9f4264eb03",
+    "control-points.json": "3ac2b04cee3f4299c17174dc92e1b79e1948d41b62abb7e23d223bc3c626c114",
+    "basemap.geojson.gz": "57fda1b325cb63cd2feee49981238e34a92de8d4a9605dc180f247c58b8295e5",
+    "CC-BY-4.0.txt": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "ODbL-1.0.txt": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5"
+  }
+}

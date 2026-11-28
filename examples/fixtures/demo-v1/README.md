@@ -47,7 +47,7 @@ The six other scenarios are the three policy failures and three schema failures 
 
 ## Map and pagination stress coverage
 
-Coordinates were hand-authored as synthetic Barcelona-area points. District labels are test inputs and are **not validated district assignments**. T007 must check their relationship to the chosen basemap/boundaries before geographic demonstrations; no authoritative geography or licensed basemap is supplied by these fixtures. Correct points or labels explicitly if that check finds a mismatch.
+Coordinates were hand-authored as synthetic Barcelona-area points. T007's accepted [geography audit](../../../docs/geography/README.md) checked all forty locations against the bundled official district polygons: all match their intended labels, with no fixture changes. This is geometric consistency, not confirmation of real service positions. No authoritative geography or licensed basemap is supplied by the fixtures themselves; those are separate versioned geography assets.
 
 `demo-a` and `demo-01` have distinct fictional addresses at nearby coordinates. `demo-b` is also near the mandatory `demo-sis` point. These exercise marker overlap handling; there are no intentional identical-coordinate duplicate locations. `demo-01` and `demo-02` share an organization ID and have different physical addresses/points. Mandatory locations span a wider synthetic area to exercise map bounds/insets.
 

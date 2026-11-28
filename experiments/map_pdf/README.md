@@ -26,7 +26,7 @@ python -m experiments.map_pdf.run --output outputs/map-pdf-spike
 python -m pytest -W error
 ```
 
-`requirements-spike.lock` includes the runtime/development snapshots and the optional experiment packages pinned in `pyproject.toml`. The ordinary development install is unchanged. The browser installer downloads a version-specific binary separately; it is cached and ignored by Git. The recorded browser is Chromium 159.0.8154.6 (Playwright 1.65.2, revision 1255). Installing dependencies/browser needs network access; rendering with the supplied assets does not.
+`requirements-spike.lock` includes the runtime/development snapshots and the optional experiment packages pinned in `pyproject.toml`. Browser, PDF experiment and OSM preparation tools remain optional; T007 promotes shared geography/projection libraries into the ordinary runtime. The browser installer downloads a version-specific binary separately; it is cached and ignored by Git. The recorded browser is Chromium 159.0.8154.6 (Playwright 1.65.2, revision 1255). Installing dependencies/browser needs network access; rendering with the supplied assets does not.
 
 The runner defaults `PLAYWRIGHT_BROWSERS_PATH` to the project's `.cache/ms-playwright` if it is unset. Normal macOS execution works; the agent's restricted execution sandbox required explicit permission for browser process startup. No global system libraries were installed. On Linux, Chromium needs its OS libraries; verify and install those in the future container task rather than assume this macOS result proves Linux deployment.
 

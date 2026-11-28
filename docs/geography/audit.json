@@ -1,0 +1,403 @@
+{
+  "bundleVersion": "barcelona-2026-11-28.1",
+  "districtCount": 10,
+  "mapFeatureCount": 47734,
+  "mapLayers": {
+    "named_reference": 26,
+    "road": 45861,
+    "park_outline": 1688,
+    "coastline": 92,
+    "named_reference_outline": 67
+  },
+  "lookupCrs": "EPSG:25831",
+  "displayCrs": "EPSG:3857",
+  "coverageWgs84": [
+    1.97,
+    41.28,
+    2.31,
+    41.51
+  ],
+  "officialControls": [
+    {
+      "source": "Ajuntament de Barcelona administrative label point",
+      "sourceFid": 29,
+      "district": "ciutat_vella",
+      "name": "Ciutat Vella",
+      "nativeEastingNorthing": [
+        431143.22200000007,
+        4581699.661
+      ],
+      "longitude": 2.176473123599423,
+      "latitude": 41.383877266593665,
+      "resolvedDistrict": "ciutat_vella",
+      "roundTripErrorMeters": 0.0
+    },
+    {
+      "source": "Ajuntament de Barcelona administrative label point",
+      "sourceFid": 30,
+      "district": "eixample",
+      "name": "Eixample",
+      "nativeEastingNorthing": [
+        430176.9064999996,
+        4582730.526799999
+      ],
+      "longitude": 2.164798341022387,
+      "latitude": 41.393078649026826,
+      "resolvedDistrict": "eixample",
+      "roundTripErrorMeters": 5.820766091346741e-11
+    },
+    {
+      "source": "Ajuntament de Barcelona administrative label point",
+      "sourceFid": 31,
+      "district": "sants_montjuic",
+      "name": "Sants-Montjuïc",
+      "nativeEastingNorthing": [
+        431122.74010000005,
+        4578406.7095
+      ],
+      "longitude": 2.1766022351872474,
+      "latitude": 41.35421679662298,
+      "resolvedDistrict": "sants_montjuic",
+      "roundTripErrorMeters": 0.0
+    },
+    {
+      "source": "Ajuntament de Barcelona administrative label point",
+      "sourceFid": 32,
+      "district": "sants_montjuic",
+      "name": "Sants-Montjuïc",
+      "nativeEastingNorthing": [
+        429266.5549999997,
+        4579892.379000001
+      ],
+      "longitude": 2.1542414006362574,
+      "latitude": 41.36743687054919,
+      "resolvedDistrict": "sants_montjuic",
+      "roundTripErrorMeters": 9.313225746154785e-10
+    },
+    {
+      "source": "Ajuntament de Barcelona administrative label point",
+      "sourceFid": 33,
+      "district": "les_corts",
+      "name": "Les Corts",
+      "nativeEastingNorthing": [
+        425829.05680000037,
+        4582136.079299999
+      ],
+      "longitude": 2.112869342187037,
+      "latitude": 41.38733550985677,
+      "resolvedDistrict": "les_corts",
+      "roundTripErrorMeters": 9.313225746154785e-10
+    },
+    {
+      "source": "Ajuntament de Barcelona administrative label point",
+      "sourceFid": 34,
+      "district": "sarria_sant_gervasi",
+      "name": "Sarrià-Sant Gervasi",
+      "nativeEastingNorthing": [
+        425951.20749999955,
+        4585476.319599999
+      ],
+      "longitude": 2.1139215780665257,
+      "latitude": 41.4174307336527,
+      "resolvedDistrict": "sarria_sant_gervasi",
+      "roundTripErrorMeters": 0.0
+    },
+    {
+      "source": "Ajuntament de Barcelona administrative label point",
+      "sourceFid": 35,
+      "district": "sarria_sant_gervasi",
+      "name": "Sarrià-Sant Gervasi",
+      "nativeEastingNorthing": [
+        421571.13129999954,
+        4586571.514799999
+      ],
+      "longitude": 2.0613734875796745,
+      "latitude": 41.42687890361764,
+      "resolvedDistrict": "sarria_sant_gervasi",
+      "roundTripErrorMeters": 9.313225746154785e-10
+    },
+    {
+      "source": "Ajuntament de Barcelona administrative label point",
+      "sourceFid": 36,
+      "district": "gracia",
+      "name": "Gràcia",
+      "nativeEastingNorthing": [
+        429158.9280000003,
+        4584636.755000001
+      ],
+      "longitude": 2.152399804393537,
+      "latitude": 41.41015830178107,
+      "resolvedDistrict": "gracia",
+      "roundTripErrorMeters": 9.313225746154785e-10
+    },
+    {
+      "source": "Ajuntament de Barcelona administrative label point",
+      "sourceFid": 37,
+      "district": "horta_guinardo",
+      "name": "Horta-Guinardó",
+      "nativeEastingNorthing": [
+        429023.33100000024,
+        4587254.419
+      ],
+      "longitude": 2.150470357398287,
+      "latitude": 41.433722552829686,
+      "resolvedDistrict": "horta_guinardo",
+      "roundTripErrorMeters": 0.0
+    },
+    {
+      "source": "Ajuntament de Barcelona administrative label point",
+      "sourceFid": 38,
+      "district": "nou_barris",
+      "name": "Nou Barris",
+      "nativeEastingNorthing": [
+        431128.7485999996,
+        4588653.889
+      ],
+      "longitude": 2.1755083263564763,
+      "latitude": 41.44651035190374,
+      "resolvedDistrict": "nou_barris",
+      "roundTripErrorMeters": 0.0
+    },
+    {
+      "source": "Ajuntament de Barcelona administrative label point",
+      "sourceFid": 39,
+      "district": "sant_andreu",
+      "name": "Sant Andreu",
+      "nativeEastingNorthing": [
+        432622.82600000035,
+        4587272.723999999
+      ],
+      "longitude": 2.193546967522814,
+      "latitude": 41.434197471199965,
+      "resolvedDistrict": "sant_andreu",
+      "roundTripErrorMeters": 0.0
+    },
+    {
+      "source": "Ajuntament de Barcelona administrative label point",
+      "sourceFid": 40,
+      "district": "sant_marti",
+      "name": "Sant Martí",
+      "nativeEastingNorthing": [
+        433314.5395999998,
+        4584787.2085
+      ],
+      "longitude": 2.202099568178435,
+      "latitude": 41.41186891507541,
+      "resolvedDistrict": "sant_marti",
+      "roundTripErrorMeters": 9.313225746154785e-10
+    }
+  ],
+  "fictionalFixtureDistrictAudit": [
+    {
+      "resourceId": "demo-sis",
+      "district": "eixample",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-saier",
+      "district": "les_corts",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-cuesb",
+      "district": "nou_barris",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-a",
+      "district": "ciutat_vella",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-b",
+      "district": "eixample",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-c",
+      "district": "sant_marti",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-01",
+      "district": "ciutat_vella",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-02",
+      "district": "eixample",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-03",
+      "district": "sants_montjuic",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-04",
+      "district": "les_corts",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-05",
+      "district": "sarria_sant_gervasi",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-06",
+      "district": "gracia",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-07",
+      "district": "horta_guinardo",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-08",
+      "district": "nou_barris",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-09",
+      "district": "sant_andreu",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-10",
+      "district": "sant_marti",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-11",
+      "district": "ciutat_vella",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-12",
+      "district": "eixample",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-13",
+      "district": "sants_montjuic",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-14",
+      "district": "les_corts",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-15",
+      "district": "sarria_sant_gervasi",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-16",
+      "district": "gracia",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-17",
+      "district": "horta_guinardo",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-18",
+      "district": "nou_barris",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-19",
+      "district": "sant_andreu",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-20",
+      "district": "sant_marti",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-21",
+      "district": "ciutat_vella",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-22",
+      "district": "eixample",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-23",
+      "district": "sants_montjuic",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-24",
+      "district": "les_corts",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-25",
+      "district": "sarria_sant_gervasi",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-26",
+      "district": "gracia",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-27",
+      "district": "horta_guinardo",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-28",
+      "district": "nou_barris",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-29",
+      "district": "sant_andreu",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-30",
+      "district": "sant_marti",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-31",
+      "district": "ciutat_vella",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-32",
+      "district": "eixample",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-33",
+      "district": "sants_montjuic",
+      "status": "matches_source_geometry"
+    },
+    {
+      "resourceId": "demo-34",
+      "district": "les_corts",
+      "status": "matches_source_geometry"
+    }
+  ],
+  "sourceTopologyAudit": {
+    "districtCount": 10,
+    "officialLabelPointCount": 12,
+    "allSourceDistrictsValid": true,
+    "lookupCrs": "EPSG:25831",
+    "districtUnionCitySymmetricDifferenceSquareMeters": 1681.1990902570465,
+    "districtTotalAreaSquareMeters": 101702155.14117245,
+    "citySourceAreaSquareMeters": 101702175.1005423,
+    "topologyPolicy": "Retain original valid geometries; no snapping, repair, simplification, or forced partition."
+  },
+  "limitations": "Geometry/numerical checks only; no real resource coordinates, approval, or field accuracy verified."
+}

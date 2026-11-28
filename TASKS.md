@@ -65,7 +65,8 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T007 — Prepare licensed Barcelona geography and district lookup
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Includes ten official districts/twelve controls, 47,734 unmarked OSM features, strict coordinate/projection/coverage helpers, boundary/mapping diagnostics, and offline preparation/audit tools. Verified: 88 tests, lint/format/dependency/schema checks, all forty fictional district assignments, byte-for-byte asset rebuild, and offline lookup from a clean installed wheel outside the source checkout without browser/preparation tools. See [geography guide](docs/geography/README.md) and [reference map](docs/geography/reference-map.png). No resource facts or fixture selections were changed; rendering/API integration remain later tasks.
 - **Description:** Package or reproducibly prepare the selected unmarked basemap, district boundaries, useful roads, and landmarks. Implement coordinate projection, coverage checks, and district resolution from verified coordinates or an approved mapping. Include attribution and provenance.
 - **Commit message:** `feat: add Barcelona basemap and district resolution`
 - **Checks:** Known geographic control points align with the map; district and boundary edge cases have explicit behavior. Core generation has no paid API requirement, map assets permit printed output, and unsupported locations produce diagnostics.
