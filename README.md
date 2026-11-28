@@ -1,6 +1,6 @@
 # Arrels Street Guide API
 
-Standalone service for generating printable street guides from approved resource snapshots. The accepted **T003 scaffold** provides health and API documentation. The accepted **T004** adds canonical/candidate schemas and schema-only request validation; see the [schema 1.0 contract](docs/contracts/schema-v1.md). PDF generation, Excel normalization, validation HTTP endpoints, production controls, and Docker packaging are later tasks in [TASKS.md](TASKS.md).
+Standalone service for generating printable street guides from approved resource snapshots. The accepted **T003 scaffold** provides health and API documentation. The accepted **T004** adds canonical/candidate schemas and schema-only request validation; see the [schema 1.0 contract](docs/contracts/schema-v1.md). The accepted T015 adds an application-level PDF pipeline. PDF/validation HTTP endpoints, Excel normalization, production controls, and Docker packaging remain later tasks in [TASKS.md](TASKS.md).
 
 ## Local setup
 
@@ -108,3 +108,12 @@ resource headings for long entries, and dynamic page numbering. Generate
 fictional review guides with `python -m scripts.review_guide --pdf` using the
 optional T006 browser environment. Production PDF orchestration and the HTTP
 download endpoint remain T015–T017.
+
+T015's accepted [bounded PDF generation operation](docs/contracts/generation.md)
+accepts canonical requests and returns PDF bytes with explicit
+server policy/branding, concurrency limits, a killable rendering deadline and
+temporary-file cleanup. Run `python -m scripts.review_generation --check-failures`
+in the existing browser/review environment for fictional pipeline samples. This
+is a synchronous application service; HTTP validation/download work remains
+T016–T017. The documentation explains the separate browser installation and
+process-supervision requirements.

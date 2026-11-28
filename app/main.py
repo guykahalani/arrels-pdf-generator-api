@@ -13,7 +13,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version="0.1.0",
         description=(
             "Local service scaffold. Health and API documentation are available; "
-            "guide generation and Excel normalization are not implemented yet."
+            "PDF generation and Excel normalization HTTP endpoints are not implemented yet."
         ),
         docs_url="/docs" if settings.docs_enabled else None,
         redoc_url=None,

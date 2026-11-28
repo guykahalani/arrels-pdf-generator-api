@@ -6,6 +6,10 @@ map rendering. It produces complete guide HTML for Chromium printing. It does
 not own a browser lifecycle, timeouts, concurrency or temporary-file cleanup
 (T015), and adds no HTTP endpoint (T016–T017).
 
+T015's [bounded generation operation](generation.md) now supplies that isolated
+browser lifecycle, including waiting for print readiness and cleaning up after
+success, dependency failure or timeout.
+
 ```python
 from app.rendering.template import DEMO_BRANDING, render_guide_html
 

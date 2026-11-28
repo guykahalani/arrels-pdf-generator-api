@@ -129,7 +129,8 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T015 — Implement the bounded PDF generation pipeline
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Adds the synchronous canonical-request-to-PDF application service with explicit policy/branding, bounded thread-safe concurrency, an isolated worker/browser deadline, private temporary storage, process-tree cleanup and safe typed failures. Verified: all 417 tests with warnings treated as errors (41 focused service/worker checks), lint/format/dependency/schema checks, source/wheel builds, documentation links, and actual PDF generation from a wheel installed outside the checkout. Five actual pipeline PDFs (82 A4 pages) cover full/personalized/no-match/mixed/long-content input with required public details; geography/dependency and running-Chromium timeout probes return explicit failures, stop observed descendants and leave no job files. Subprocess tests cover all thirteen authored scenarios, detached-child timeout cleanup, input/output caps, concurrent capacity/recovery, private-error suppression and disabled rendering after cleanup failure. See [generation guide](docs/contracts/generation.md) and fictional actual-pipeline review artifacts in ignored `outputs/t015-pipeline/`. HTTP integration remains T016–T017; no source datasets or generated PDFs are retained by the application operation by default.
 - **Description:** Connect validation, eligibility, filtering, composition, maps, and PDF rendering into one service operation. Bound rendering time and concurrency, clean temporary artifacts on success/failure, and translate renderer/map failures into typed application errors.
 - **Commit message:** `feat: implement bounded PDF generation pipeline`
 - **Checks:** Valid input produces a complete binary PDF; critical prerequisites fail before a misleading partial guide is returned. Timeout and dependency-failure checks verify cleanup and explicit errors. Datasets and PDFs are not persisted by default.
@@ -145,7 +146,7 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T017 — Expose the PDF download endpoint
 
-- **Status:** blocked by [T015], [T016]
+- **Status:** blocked by [T016]
 - **Description:** Implement `POST /v1/guides/pdf` for canonical JSON requests. Return PDF bytes with the documented content type and attachment filename; expose full and personalized generation through the same contract.
 - **Commit message:** `feat: expose canonical JSON to PDF endpoint`
 - **Checks:** An independent HTTP client downloads a full and personalized PDF without Excel. Endpoint checks cover headers, valid output, invalid input, dependency failure, and absence of silently incomplete success responses.
