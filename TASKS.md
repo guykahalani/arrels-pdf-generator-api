@@ -1,11 +1,11 @@
 # Arrels implementation tasks
 
-Based on [PRD.md](PRD.md). This is a proposed implementation backlog; no implementation has started. The workspace currently contains the PRD and the four reference files in `resources/`, with no application scaffold or Git repository.
+Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace contains the PRD, four reference files in `resources/`, and a Git repository; no application scaffold exists yet.
 
 ## Workflow
 
 - Pick up a task only when you explicitly ask for its ID. Each task is intended to produce one reviewable change; the commit message is a suggestion for your eventual commit.
-- After implementation and relevant checks, leave the task awaiting your validation. Mark it `done` only after you confirm acceptance. Do not automatically start the next task, commit, or push.
+- After implementation and relevant checks, leave the task awaiting your validation. Mark it `done` only after you confirm acceptance. Do not automatically start the next task, commit, or push. When explicitly requested, use commit messages in the form `TASK ID: TASK MESSAGE`.
 - Status values are `done`, `ready to be picked up`, and `blocked by [task ID]`. Multiple blocking IDs mean all listed tasks must be done. Because there is no separate review status, an implemented task remains `ready to be picked up` with an added review note until you validate it.
 - After you validate a task, update its status and make dependent tasks ready when all their dependencies are done. Ready does not mean authorized to start.
 - IDs are stable. Tasks are ordered roughly by implementation sequence; independent tasks can become ready together. Checks below are the acceptance criteria for your review.
@@ -15,7 +15,8 @@ Based on [PRD.md](PRD.md). This is a proposed implementation backlog; no impleme
 
 ### T001 — Record implementation decisions and unresolved assumptions
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Decision record: [docs/decisions/001-mvp-architecture-and-contract.md](docs/decisions/001-mvp-architecture-and-contract.md).
 - **Description:** Turn the proposed stack and contract into a short decision record. Establish the MVP boundaries, category/type and district identifiers, Spanish template labels, Catalan content preservation, mandatory Social Services policy configuration, and the distinction between demonstration and production settings. Record unresolved Arrels decisions and their owners rather than inventing answers.
 - **Commit message:** `docs: record MVP architecture and integration decisions`
 - **Checks:** Decisions cover PRD §§5–9, 11–12 and 16; complete and pre-filtered caller snapshots are supported; production approval questions remain explicit. The complete mandatory set is never inferred from the presence of a single record.
@@ -29,7 +30,7 @@ Based on [PRD.md](PRD.md). This is a proposed implementation backlog; no impleme
 
 ### T003 — Scaffold the standalone service and development tooling
 
-- **Status:** blocked by [T001]
+- **Status:** ready to be picked up
 - **Description:** Create the agreed API project structure, dependency configuration, test setup, environment configuration, and basic run instructions. Implement `/health` and `/docs`; keep adapters, domain rules, and rendering in separate modules. Add ignore rules for environments, temporary files, and private input/output artifacts.
 - **Commit message:** `chore: scaffold standalone guide API`
 - **Checks:** A clean local setup can start the service, load OpenAPI documentation, and pass a health smoke check. The service requires no database. Git initialization, committing, and pushing remain manual.
