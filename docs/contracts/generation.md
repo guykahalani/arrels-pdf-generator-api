@@ -7,6 +7,12 @@ and Chromium PDF rendering. It returns PDF `bytes` or a typed
 `GuideGenerationError`; HTTP error/status mapping and download endpoints remain
 T016–T017.
 
+T016's [validation endpoint](validation-http.md) now shares the application's
+`prepare_guide_request` prerequisites. `GuideInputLimits` adds configurable
+whole-snapshot resource/service limits (defaults 200/1,000), also used by direct
+generator calls. Map planning/geographical prerequisites now run before worker
+launch; the worker still checks maps and actual print readiness independently.
+
 ```python
 from pathlib import Path
 

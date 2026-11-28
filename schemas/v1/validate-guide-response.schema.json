@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arrels:schemas:1.0:validate-guide-response",
+  "additionalProperties": false,
+  "properties": {
+    "valid": {
+      "const": true,
+      "default": true,
+      "title": "Valid",
+      "type": "boolean"
+    },
+    "policyId": {
+      "minLength": 1,
+      "title": "Policyid",
+      "type": "string"
+    },
+    "selectedResourceCount": {
+      "minimum": 0,
+      "title": "Selectedresourcecount",
+      "type": "integer"
+    },
+    "selectedServiceCount": {
+      "minimum": 0,
+      "title": "Selectedservicecount",
+      "type": "integer"
+    },
+    "noOrdinaryMatches": {
+      "title": "Noordinarymatches",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "policyId",
+    "selectedResourceCount",
+    "selectedServiceCount",
+    "noOrdinaryMatches"
+  ],
+  "title": "GuideValidationResponse",
+  "type": "object"
+}

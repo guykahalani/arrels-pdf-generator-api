@@ -139,14 +139,15 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T016 — Expose request validation and consistent HTTP errors
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Adds the validation HTTP route, shared schema/policy/selection/map-planning prerequisites, explicit server policy selection, basic byte/resource/service limits, safe error envelopes, a versioned validation response and complete OpenAPI request/error metadata. Verified: all 498 tests with warnings treated as errors (81 focused API/prerequisite checks), lint/format/dependency/schema checks, source/wheel builds and documentation links. Seventeen live loopback HTTP cases cover all thirteen fixtures plus malformed/unsupported/oversized/unconfigured requests; the same review passed from an installed wheel outside the checkout without importing browser/template rendering. Typed 500/503 mappings, canonical field paths, streamed limits, early count rejection, policy configuration and no-render behavior pass focused checks. Real personalized/full PDF regressions still produce complete 9/50-page guides. See [validation HTTP guide](docs/contracts/validation-http.md) and fictional live-HTTP artifacts in ignored `outputs/t016-validation/`. PDF download remains T017.
 - **Description:** Implement `POST /v1/guides/validate` using the generation request and domain prerequisites, without rendering. Standardize error bodies and status mappings for malformed requests, oversized inputs, unsupported media, invalid data, rendering failures, and unavailable dependencies.
 - **Commit message:** `feat: expose guide validation and consistent API errors`
 - **Checks:** Endpoint tests verify actionable codes and field paths, including `MISSING_SOCIAL_SERVICES`, and the documented 400/413/415/422/500/503 semantics where applicable. Validation and generation use the same domain prerequisites; runtime rendering can still fail separately.
 
 ### T017 — Expose the PDF download endpoint
 
-- **Status:** blocked by [T016]
+- **Status:** ready to be picked up
 - **Description:** Implement `POST /v1/guides/pdf` for canonical JSON requests. Return PDF bytes with the documented content type and attachment filename; expose full and personalized generation through the same contract.
 - **Commit message:** `feat: expose canonical JSON to PDF endpoint`
 - **Checks:** An independent HTTP client downloads a full and personalized PDF without Excel. Endpoint checks cover headers, valid output, invalid input, dependency failure, and absence of silently incomplete success responses.

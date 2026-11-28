@@ -6,11 +6,17 @@ The framework-independent artifacts are in [schemas/v1](../../schemas/v1/):
 
 - [Dataset](../../schemas/v1/dataset.schema.json)
 - [Generation request](../../schemas/v1/generate-guide-request.schema.json)
+- [Validation response](../../schemas/v1/validate-guide-response.schema.json)
 - [Normalization response](../../schemas/v1/normalization-response.schema.json)
 - [Error envelope](../../schemas/v1/error-response.schema.json)
 - [Type/district registry](../../schemas/v1/taxonomy.json)
 
 Schemas use JSON Schema Draft 2020-12. Their URN identifiers identify artifacts; they are not deployed HTTP endpoints. No new endpoint is introduced by T004. `/v1/guides/validate`, `/v1/guides/pdf`, and `/v1/normalize/excel` remain later tasks.
+
+T016 now exposes the [validation HTTP endpoint](validation-http.md) using this
+canonical request and the added validation-response schema. Schema-only
+validation remains separate from shared mandatory/selection/map prerequisites.
+PDF download and normalization endpoints remain subsequent tasks.
 
 ## Wire rules and validation boundaries
 

@@ -15,6 +15,15 @@ class GenerationErrorKind(StrEnum):
 
 
 ERRORS = {
+    "GUIDE_INPUT_TOO_LARGE": (
+        GenerationErrorKind.LIMIT,
+        "The request exceeds configured resource or service count limits.",
+    ),
+    "MANDATORY_POLICY_UNAVAILABLE": (
+        GenerationErrorKind.DEPENDENCY,
+        "Select an explicit server mandatory-service policy "
+        "before validating or generating guides.",
+    ),
     "PDF_TIMEOUT": (GenerationErrorKind.TIMEOUT, "PDF rendering exceeded the configured deadline."),
     "PDF_CAPACITY_EXCEEDED": (
         GenerationErrorKind.CAPACITY,

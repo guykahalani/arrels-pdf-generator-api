@@ -11,8 +11,15 @@ from app.main import create_app
 @pytest.fixture(autouse=True)
 def isolate_settings(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
-    monkeypatch.delenv("ARRELS_ENVIRONMENT", raising=False)
-    monkeypatch.delenv("ARRELS_DOCS_ENABLED", raising=False)
+    for name in [
+        "ARRELS_ENVIRONMENT",
+        "ARRELS_DOCS_ENABLED",
+        "ARRELS_MANDATORY_POLICY",
+        "ARRELS_MAX_REQUEST_BYTES",
+        "ARRELS_MAX_RESOURCES",
+        "ARRELS_MAX_SERVICES",
+    ]:
+        monkeypatch.delenv(name, raising=False)
 
 
 def test_health_and_documented_api():
@@ -28,7 +35,7 @@ def test_health_and_documented_api():
         schema = client.get("/openapi.json")
         assert schema.status_code == 200
         assert schema.json()["info"]["title"] == "Arrels Street Guide API"
-        assert set(schema.json()["paths"]) == {"/health"}
+        assert set(schema.json()["paths"]) == {"/health", "/v1/guides/validate"}
         assert "200" in schema.json()["paths"]["/health"]["get"]["responses"]
 
 

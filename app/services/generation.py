@@ -4,14 +4,15 @@ import threading
 from collections.abc import Callable
 from datetime import datetime
 
-from app.domain.composition import compose_guide
-from app.domain.filtering import select_guide_data
-from app.domain.mandatory import MissingSocialServices
-from app.domain.validation import InvalidGuideRequest, validate_generation_request
 from app.models.mandatory import MandatoryPolicy
 from app.rendering.pdf import IsolatedPdfRenderer, PdfGenerationLimits
 from app.rendering.template import GuideBranding
-from app.services.errors import GenerationErrorKind, GuideGenerationError, generation_error
+from app.services.errors import GuideGenerationError, generation_error
+from app.services.prerequisites import (
+    GuideInputLimits,
+    canonical_location_issues,
+    prepare_guide_request,
+)
 
 
 class PdfGenerator:
@@ -28,10 +29,14 @@ class PdfGenerator:
         branding: GuideBranding,
         limits: PdfGenerationLimits | None = None,
         clock: Callable[[], datetime] | None = None,
+        input_limits: GuideInputLimits | None = None,
     ):
         if not isinstance(policy, MandatoryPolicy) or not isinstance(branding, GuideBranding):
             raise TypeError("PDF generation needs explicit validated server policy and branding.")
         self.policy, self.branding, self.clock = policy, branding, clock
+        self.input_limits = input_limits if input_limits is not None else GuideInputLimits()
+        if not isinstance(self.input_limits, GuideInputLimits):
+            raise TypeError("Guide input limits must be validated server configuration.")
         self.limits = limits if limits is not None else PdfGenerationLimits()
         if not isinstance(self.limits, PdfGenerationLimits):
             raise TypeError("PDF generation limits must be validated server configuration.")
@@ -44,29 +49,15 @@ class PdfGenerator:
         if not self._slots.acquire(blocking=False):
             raise generation_error("PDF_CAPACITY_EXCEEDED")
         try:
-            try:
-                request = validate_generation_request(payload)
-                selection = select_guide_data(request.dataset, request.filters, self.policy)
-            except (InvalidGuideRequest, MissingSocialServices) as error:
-                raise GuideGenerationError(
-                    GenerationErrorKind.INVALID_INPUT, error.response
-                ) from None
-            clock = {"clock": self.clock} if self.clock is not None else {}
-            document = compose_guide(selection, request.filters, request.options, **clock)
+            prepared = prepare_guide_request(
+                payload, policy=self.policy, limits=self.input_limits, clock=self.clock
+            )
+            request, document = prepared.request, prepared.document
             try:
                 return self._renderer.render(document, self.branding)
             except GuideGenerationError as error:
                 # Convert composition-location pointers back to canonical request indices.
-                resources = {item.id: i for i, item in enumerate(request.dataset.resources)}
-                for issue in error.response.error.issues:
-                    parts = issue.field.split("/")
-                    if len(parts) > 2 and parts[1] == "locations" and parts[2].isdigit():
-                        index = int(parts[2])
-                        if index < len(document.locations):
-                            resource = resources[document.locations[index].resource_id]
-                            issue.field = f"/dataset/resources/{resource}" + "/".join(
-                                ["", *parts[3:]]
-                            )
+                canonical_location_issues(error, document, request)
                 raise
         except GuideGenerationError:
             raise

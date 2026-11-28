@@ -1,10 +1,10 @@
-"""Generation request contract shared by future validation and PDF endpoints."""
+"""Canonical guide request and HTTP validation-response contracts."""
 
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 
 from pydantic import Field, ValidationError, model_validator
 
-from app.models.base import ContractModel
+from app.models.base import ContractModel, Text
 from app.models.dataset import GuideDataset, duplicate_errors
 from app.models.taxonomy import District, ServiceCategory, ServiceType
 
@@ -38,3 +38,11 @@ class GenerateGuideRequest(ContractModel):
     dataset: GuideDataset
     filters: GuideFilters = Field(default_factory=GuideFilters)
     options: GuideOptions = Field(default_factory=GuideOptions)
+
+
+class GuideValidationResponse(ContractModel):
+    valid: Literal[True] = True
+    policy_id: Text
+    selected_resource_count: Annotated[int, Field(ge=0)]
+    selected_service_count: Annotated[int, Field(ge=0)]
+    no_ordinary_matches: bool

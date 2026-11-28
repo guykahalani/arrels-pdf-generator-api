@@ -25,6 +25,7 @@ from app.rendering.map_layout import (
     HEIGHT,
     PRINT_WIDTH_MM,
     WIDTH,
+    DetailLayout,
     Marker,
     detail_layouts,
     ground_scale,
@@ -56,6 +57,13 @@ class GuideMaps:
     references: tuple[MapReference, ...]
     attribution: tuple[str, ...]
     print_width_mm: int = PRINT_WIDTH_MM
+
+
+@dataclass(frozen=True)
+class GuideMapPlan:
+    geography: GeographyBundle
+    layouts: tuple[DetailLayout, ...]
+    overview: Viewport | None
 
 
 @dataclass(frozen=True)
@@ -398,15 +406,10 @@ def _svg(cartography, view, layouts, detail, monochrome):
     return "".join(parts)
 
 
-def render_guide_maps(
+def plan_guide_maps(
     document: GuideDocument, *, geography: GeographyBundle | None = None
-) -> GuideMaps:
-    """Validate ALL locations before rendering; fail rather than return a partial atlas.
-
-    Use the original composition model after mandatory/eligibility/selection checks.
-    Callers must preserve the returned 180 mm width (or larger) when printing.
-    Fonts are supplied by the consuming template; SVGs never load remote assets.
-    """
+) -> GuideMapPlan:
+    """Check locations and required map context without drawing SVG or loading fonts."""
     if not isinstance(document, GuideDocument):
         raise TypeError("Maps require a composed GuideDocument.")
     if not document.locations:
@@ -419,12 +422,7 @@ def render_guide_maps(
         raise GeographyError(
             "INVALID_MAP_SELECTION", "Use unique resource IDs and map numbers.", "/locations"
         )
-    cartography = (
-        _default_cartography()
-        if geography is None
-        else _Cartography(geography, STRtree([feature.geometry for feature in geography.basemap]))
-    )
-    bundle = cartography.bundle
+    bundle = load_geography() if geography is None else geography
     if not bundle.basemap or not bundle.districts or not bundle.attribution:
         raise GeographyError(
             "GEOGRAPHY_ASSET_UNAVAILABLE", "Required map context or attribution is unavailable."
@@ -438,8 +436,7 @@ def render_guide_maps(
                 issue.code, issue.message, f"/locations/{index}{issue.field}"
             ) from error
     layouts = detail_layouts(document.locations, bundle.coverage)
-    panels = []
-    monochrome = document.color_mode == "monochrome"
+    overview = None
     if len(layouts) > 1:
         # Include detail-frame corners, not only dots, so every overview locator is visible.
         corners = [
@@ -450,10 +447,32 @@ def render_guide_maps(
                 (layout.viewport.bounds.east, layout.viewport.bounds.north),
             )
         ]
-        view = viewport_for(corners, bundle.coverage, width=WIDTH, height=HEIGHT)
+        overview = viewport_for(corners, bundle.coverage, width=WIDTH, height=HEIGHT)
+        _overview_zones(layouts, overview)
+    return GuideMapPlan(bundle, layouts, overview)
+
+
+def render_guide_maps(
+    document: GuideDocument, *, geography: GeographyBundle | None = None
+) -> GuideMaps:
+    """Render a complete checked atlas at its declared 180 mm minimum print width."""
+    plan = plan_guide_maps(document, geography=geography)
+    bundle, layouts = plan.geography, plan.layouts
+    cartography = (
+        _default_cartography()
+        if geography is None
+        else _Cartography(bundle, STRtree([feature.geometry for feature in bundle.basemap]))
+    )
+    panels = []
+    monochrome = document.color_mode == "monochrome"
+    if plan.overview is not None:
         panels.append(
             MapPanel(
-                "overview", "overview", view, (), _svg(cartography, view, layouts, None, monochrome)
+                "overview",
+                "overview",
+                plan.overview,
+                (),
+                _svg(cartography, plan.overview, layouts, None, monochrome),
             )
         )
     for layout in layouts:

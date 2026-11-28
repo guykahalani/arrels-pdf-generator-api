@@ -8,7 +8,7 @@ from typing import get_args
 from app.models.candidates import NormalizationResponse
 from app.models.dataset import GuideDataset
 from app.models.diagnostics import ErrorResponse
-from app.models.guides import GenerateGuideRequest
+from app.models.guides import GenerateGuideRequest, GuideValidationResponse
 from app.models.taxonomy import TYPES_BY_CATEGORY, District
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +19,7 @@ def artifacts() -> dict[str, dict]:
     for name, model in (
         ("dataset", GuideDataset),
         ("generate-guide-request", GenerateGuideRequest),
+        ("validate-guide-response", GuideValidationResponse),
         ("normalization-response", NormalizationResponse),
         ("error-response", ErrorResponse),
     ):
