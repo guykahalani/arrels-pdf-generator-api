@@ -51,6 +51,7 @@ def isolate_environment(monkeypatch):
         "ARRELS_ENVIRONMENT",
         "ARRELS_DOCS_ENABLED",
         "ARRELS_MANDATORY_POLICY",
+        "ARRELS_GUIDE_BRANDING",
         "ARRELS_MAX_REQUEST_BYTES",
         "ARRELS_MAX_RESOURCES",
         "ARRELS_MAX_SERVICES",
@@ -324,14 +325,14 @@ def test_unexpected_internal_failures_do_not_echo_private_exception_text(monkeyp
         envelope(client.post(URL, json=load_request("personalized")), 500, "INTERNAL_ERROR")
 
 
-def test_http_errors_and_unimplemented_pdf_route_use_same_envelope(client):
+def test_http_errors_use_same_envelope(client):
     envelope(client.get(URL), 405, "METHOD_NOT_ALLOWED")
-    envelope(client.post("/v1/guides/pdf", json=load_request("personalized")), 404, "NOT_FOUND")
+    envelope(client.get("/missing-route"), 404, "NOT_FOUND")
 
 
 def test_openapi_documents_real_request_response_and_error_schemas(client):
     schema = client.get("/openapi.json").json()
-    assert set(schema["paths"]) == {URL, "/health"}
+    assert set(schema["paths"]) == {URL, "/v1/guides/pdf", "/health"}
     operation = schema["paths"][URL]["post"]
     assert operation["requestBody"]["content"]["application/json"]["schema"]["$ref"].endswith(
         "/GenerateGuideRequest"

@@ -25,6 +25,10 @@ ERRORS = {
         "before validating or generating guides.",
     ),
     "PDF_TIMEOUT": (GenerationErrorKind.TIMEOUT, "PDF rendering exceeded the configured deadline."),
+    "PDF_BRANDING_UNAVAILABLE": (
+        GenerationErrorKind.DEPENDENCY,
+        "Select explicit server guide branding before generating PDFs.",
+    ),
     "PDF_CAPACITY_EXCEEDED": (
         GenerationErrorKind.CAPACITY,
         "All PDF rendering slots are in use; retry later.",

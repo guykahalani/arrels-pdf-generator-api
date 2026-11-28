@@ -1,4 +1,4 @@
-"""Generation request validation without document rendering."""
+"""Canonical guide validation and bounded PDF downloads."""
 
 from typing import Annotated
 
@@ -55,4 +55,47 @@ async def validate_guide(
         selectedResourceCount=len(resources),
         selectedServiceCount=sum(len(item.services) for item in resources),
         noOrdinaryMatches=prepared.selection.no_ordinary_matches,
+    )
+
+
+@router.post(
+    "/pdf",
+    response_class=Response,
+    responses={
+        **ERROR_RESPONSES,
+        200: {
+            "description": "Complete printable guide as a PDF attachment.",
+            "content": {"application/pdf": {"schema": {"type": "string", "format": "binary"}}},
+            "headers": {
+                "Content-Disposition": {
+                    "schema": {"type": "string"},
+                    "description": 'attachment; filename="arrels-guide.pdf"',
+                },
+                "Cache-Control": {"schema": {"type": "string", "const": "no-store"}},
+            },
+        },
+    },
+)
+async def download_guide(
+    request: Request,
+    payload: Annotated[object, Depends(read_guide_json)],
+) -> Response:
+    """Generate a full or personalized guide from the supplied canonical snapshot.
+
+    Policy, branding and rendering limits belong to the server. Generation and
+    cleanup finish before any PDF response is sent; failures return JSON errors.
+    """
+    if request.app.state.mandatory_policy is None:
+        raise generation_error("MANDATORY_POLICY_UNAVAILABLE")
+    generator = request.app.state.pdf_generator
+    if generator is None:
+        raise generation_error("PDF_BRANDING_UNAVAILABLE")
+    data = await run_in_threadpool(generator.generate, payload)
+    return Response(
+        content=data,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": 'attachment; filename="arrels-guide.pdf"',
+            "Cache-Control": "no-store",
+        },
     )

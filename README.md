@@ -1,6 +1,6 @@
 # Arrels Street Guide API
 
-Standalone service for generating printable street guides from approved resource snapshots. The accepted **T003 scaffold** provides health and API documentation. The accepted **T004** adds canonical/candidate schemas; see the [schema 1.0 contract](docs/contracts/schema-v1.md). The accepted T015 adds an application-level PDF pipeline. The accepted T016 exposes the validation HTTP endpoint. PDF download, Excel normalization, production controls, and Docker packaging remain later tasks in [TASKS.md](TASKS.md).
+Standalone service for generating printable street guides from approved resource snapshots. The accepted **T003 scaffold** provides health and API documentation. The accepted **T004** adds canonical/candidate schemas; see the [schema 1.0 contract](docs/contracts/schema-v1.md). The accepted T015 adds an application-level PDF pipeline. The accepted T016 exposes the validation HTTP endpoint. The accepted T017 adds [PDF downloads](docs/contracts/pdf-http.md). Excel normalization, production controls, and Docker packaging remain later tasks in [TASKS.md](TASKS.md).
 
 ## Local setup
 
@@ -37,6 +37,7 @@ Settings load from `.env` in the working directory, with process environment var
 | `ARRELS_ENVIRONMENT` | `development` | Accepts `development` or `test`. Production mode is deliberately unsupported until its required configuration and access controls exist. |
 | `ARRELS_DOCS_ENABLED` | `true` | Enables `/docs` and `/openapi.json`; setting it to `false` disables both. |
 | `ARRELS_MANDATORY_POLICY` | Unset | Explicit `demo-v1` selects the fictional mandatory set. Guide validation returns 503 until a server policy is configured. |
+| `ARRELS_GUIDE_BRANDING` | Unset | Explicit `demo-v1` selects demonstration branding. PDF generation requires both policy and branding; unset branding returns 503. |
 | `ARRELS_MAX_REQUEST_BYTES` | `2000000` | Maximum received JSON bytes for guide HTTP requests. |
 | `ARRELS_MAX_RESOURCES` | `200` | Maximum canonical input resources. |
 | `ARRELS_MAX_SERVICES` | `1000` | Maximum canonical input services across resources. |
@@ -47,6 +48,12 @@ To try fictional HTTP validation, set `ARRELS_MANDATORY_POLICY=demo-v1` before
 starting/restarting the server. See the [validation API guide](docs/contracts/validation-http.md)
 for a complete curl example, success counts and error semantics. This endpoint
 needs no Chromium installation and does not approve the supplied resource facts.
+
+For fictional PDF downloads, also set `ARRELS_GUIDE_BRANDING=demo-v1`, install
+Chromium and set `PLAYWRIGHT_BROWSERS_PATH` to its cache when using a custom path.
+See the [PDF HTTP guide](docs/contracts/pdf-http.md) for setup and curl examples.
+The endpoint returns the complete `application/pdf` attachment `arrels-guide.pdf`
+or a JSON error after generation/cleanup finishes.
 
 Private source files belong in ignored `resources/` or `private-data/`; local generated documents belong in ignored `outputs/`, and temporary artifacts in ignored `tmp/`. Ignore rules are a convenience: review staged files before committing. Reviewed fictional fixtures and example PDFs will be added explicitly in later tasks.
 
@@ -103,7 +110,7 @@ consumes that composition model and produces offline SVG overviews/detail maps
 with unchanged guide numbers, true-position callouts, navigation context and
 attribution. Generate fictional review artifacts with `python -m scripts.review_maps`;
 the optional `--pdf` flag uses T006's browser tools for map-only A4 review sheets.
-The guide template, integrated PDF pipeline and download endpoint remain later tasks.
+The current integrated guide and PDF endpoint use these maps.
 
 T013's accepted [A4 document template](docs/contracts/template.md)
 renders the composition model with Spanish labels, preserved source details,
@@ -116,20 +123,25 @@ T014's accepted [integrated guide layout](docs/contracts/print-layout.md)
 combines the directory and map atlas with detail-map links, repeated
 resource headings for long entries, and dynamic page numbering. Generate
 fictional review guides with `python -m scripts.review_guide --pdf` using the
-optional T006 browser environment. Production PDF orchestration and the HTTP
-download endpoint remain T015–T017.
+optional T006 browser environment. T015 supplies bounded PDF orchestration;
+T017 exposes the HTTP download endpoint.
 
 T015's accepted [bounded PDF generation operation](docs/contracts/generation.md)
 accepts canonical requests and returns PDF bytes with explicit
 server policy/branding, concurrency limits, a killable rendering deadline and
 temporary-file cleanup. Run `python -m scripts.review_generation --check-failures`
 in the existing browser/review environment for fictional pipeline samples. This
-is a synchronous application service; HTTP validation/download work remains
-T016–T017. The documentation explains the separate browser installation and
+is a synchronous application service used by the T017 download route in a threadpool.
+The documentation explains the separate browser installation and
 process-supervision requirements.
 
 T016's accepted [validation API](docs/contracts/validation-http.md)
 exposes `POST /v1/guides/validate` with shared domain/map prerequisites, bounded
 JSON input and consistent HTTP error envelopes. Run `python -m scripts.review_validation`
-for real loopback HTTP checks and fictional request/response examples. PDF
-download remains T017.
+for real loopback HTTP checks and fictional request/response examples.
+
+T017's accepted [PDF HTTP endpoint](docs/contracts/pdf-http.md) exposes
+`POST /v1/guides/pdf` with the same canonical request and server input limits.
+Run `python -m scripts.review_pdf_http` in the browser/review environment for
+independent HTTP downloads of full/personalized PDFs and real failure probes.
+Fictional review artifacts are saved explicitly under `outputs/t017-pdf-http/`.

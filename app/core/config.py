@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     environment: Literal["development", "test"] = "development"
     docs_enabled: bool = True
     mandatory_policy: Literal["demo-v1"] | None = None
+    guide_branding: Literal["demo-v1"] | None = None
     max_request_bytes: Annotated[int, Field(ge=1)] = 2_000_000
     max_resources: Annotated[int, Field(ge=1)] = 200
     max_services: Annotated[int, Field(ge=1)] = 1000

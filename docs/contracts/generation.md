@@ -4,8 +4,8 @@ T015 adds [`PdfGenerator`](../../app/services/generation.py), the synchronous
 application operation connecting canonical validation, mandatory policy,
 publication eligibility, service/district selection, composition, maps, template
 and Chromium PDF rendering. It returns PDF `bytes` or a typed
-`GuideGenerationError`; HTTP error/status mapping and download endpoints remain
-T016–T017.
+`GuideGenerationError`. T016 supplies shared HTTP errors and T017 exposes the
+[PDF download endpoint](pdf-http.md).
 
 T016's [validation endpoint](validation-http.md) now shares the application's
 `prepare_guide_request` prerequisites. `GuideInputLimits` adds configurable
@@ -40,8 +40,8 @@ There is no source database, source fetch, implicit approval or default dataset.
 
 Share **one generator instance per serving process**. Its thread-safe semaphore
 covers validation through rendering and cleanup. The operation is synchronous;
-the subsequent API integration should use a synchronous/threadpool route rather
-than block an async event loop. Extra requests fail immediately when all slots
+the HTTP integration uses a threadpool route to keep the async event loop available.
+Extra requests fail immediately when all slots
 are occupied; no waiting queue or hidden background render is created.
 
 | Server setting | Default | Meaning |
@@ -95,7 +95,8 @@ returned. Error messages come from a safe catalog and existing field diagnostics
 ## Typed errors
 
 `GuideGenerationError.kind` is a `GenerationErrorKind` and `.response` uses the
-existing `ErrorResponse` contract. No HTTP status is attached in this task.
+existing `ErrorResponse` contract. The [HTTP adapter](pdf-http.md) maps its kind
+to a status without changing the service error.
 
 | Kind | Representative codes |
 | --- | --- |
@@ -158,4 +159,4 @@ details and date/page counters present. Invalid geography, missing-browser and
 real-browser timeout probes passed, with every observed process stopped and no
 remaining job files. A wheel installed outside the checkout generated a real
 nine-page PDF using its packaged worker/map/font/template assets and cleaned
-its temporary directory. Only `/health` remains registered in the HTTP API.
+its temporary directory. The current HTTP API also exposes validation and PDF download.

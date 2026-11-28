@@ -15,6 +15,7 @@ def isolate_settings(monkeypatch, tmp_path):
         "ARRELS_ENVIRONMENT",
         "ARRELS_DOCS_ENABLED",
         "ARRELS_MANDATORY_POLICY",
+        "ARRELS_GUIDE_BRANDING",
         "ARRELS_MAX_REQUEST_BYTES",
         "ARRELS_MAX_RESOURCES",
         "ARRELS_MAX_SERVICES",
@@ -35,7 +36,7 @@ def test_health_and_documented_api():
         schema = client.get("/openapi.json")
         assert schema.status_code == 200
         assert schema.json()["info"]["title"] == "Arrels Street Guide API"
-        assert set(schema.json()["paths"]) == {"/health", "/v1/guides/validate"}
+        assert set(schema.json()["paths"]) == {"/health", "/v1/guides/validate", "/v1/guides/pdf"}
         assert "200" in schema.json()["paths"]["/health"]["get"]["responses"]
 
 

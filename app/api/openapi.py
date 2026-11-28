@@ -16,7 +16,7 @@ def configure_openapi(app: FastAPI):
         components = schema.setdefault("components", {}).setdefault("schemas", {})
         components.update(request.pop("$defs", {}))
         components["GenerateGuideRequest"] = request
-        schema["paths"]["/v1/guides/validate"]["post"]["requestBody"] = {
+        request_body = {
             "required": True,
             "content": {
                 "application/json": {
@@ -24,6 +24,8 @@ def configure_openapi(app: FastAPI):
                 }
             },
         }
+        for path in ("/v1/guides/validate", "/v1/guides/pdf"):
+            schema["paths"][path]["post"]["requestBody"] = request_body
         return schema
 
     app.openapi = openapi

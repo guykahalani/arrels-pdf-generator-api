@@ -19,7 +19,7 @@ class PdfGenerator:
     """Share one instance per serving process; callers may use separate threads.
 
     No waiting queue, default dataset, implicit demonstration policy or output storage.
-    HTTP callers will use a synchronous/threadpool route in the subsequent API task.
+    HTTP callers use a threadpool route with one generator per application instance.
     """
 
     def __init__(

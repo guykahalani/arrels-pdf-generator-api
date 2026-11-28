@@ -4,7 +4,7 @@ T016 adds `POST /v1/guides/validate` and common JSON error handling. It accepts
 the existing [canonical generation request](schema-v1.md), checks generation
 prerequisites, and returns selection counts. It does **not** render SVG, HTML
 or PDF, read template/font assets, or start a browser. The PDF download endpoint
-remains T017.
+is available through T017's [download endpoint](pdf-http.md).
 
 ## Run the fictional example
 
@@ -94,7 +94,7 @@ deployment controls remain separate tasks; production mode is still unsupported.
 
 Resource/service count limits are also available to application callers through
 `PdfGenerator(..., input_limits=GuideInputLimits(...))`. Its default limits match
-the API defaults. Subsequent HTTP generation wiring must use the application's
+the API defaults. HTTP generation uses the application's
 same configured input limits. Pure map planning now happens before the isolated
 render deadline; validation/planning is bounded by these basic input limits,
 not by a new end-to-end validation timeout or measured capacity guarantee.
@@ -143,7 +143,7 @@ outside this envelope.
 | 500 | `INTERNAL_ERROR` for unexpected faults; shared rendering/layout/output failures use their typed generation codes. |
 | 503 | Missing server policy or dependency, plus shared render capacity/timeout errors. |
 
-The common adapter maps T015 error kinds consistently for the future PDF route:
+The common adapter maps T015 error kinds consistently for the [PDF route](pdf-http.md):
 invalid input → 422, limits → 413, rendering → 500, and capacity/timeout/dependency
 → 503. Validation itself never invokes rendering to exercise those failures.
 

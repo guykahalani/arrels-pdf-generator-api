@@ -147,7 +147,8 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T017 — Expose the PDF download endpoint
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Adds `POST /v1/guides/pdf` using one bounded generator per app instance in a threadpool, shared canonical JSON/input limits, explicit server policy/branding, the documented PDF attachment headers, no-store responses and binary/error OpenAPI metadata. Verified: 126 focused PDF API/validation/scaffold checks with warnings treated as errors, lint/format checks on changed Python files and diff whitespace checks. An independent standard-library HTTP client downloaded personalized/full PDFs (9/50 A4 pages) with required selected details, date/page counters and vector output; missing mandatory input, invalid mandatory-map geography and a missing browser returned JSON 422/503 errors without attachments. All observed rendering processes stopped and temporary job directories were empty. See [PDF HTTP guide](docs/contracts/pdf-http.md) and fictional review artifacts in ignored `outputs/t017-pdf-http/`. Per your instruction, full suites, builds, dependency checks and unrelated schema checks were skipped.
 - **Description:** Implement `POST /v1/guides/pdf` for canonical JSON requests. Return PDF bytes with the documented content type and attachment filename; expose full and personalized generation through the same contract.
 - **Commit message:** `feat: expose canonical JSON to PDF endpoint`
 - **Checks:** An independent HTTP client downloads a full and personalized PDF without Excel. Endpoint checks cover headers, valid output, invalid input, dependency failure, and absence of silently incomplete success responses.

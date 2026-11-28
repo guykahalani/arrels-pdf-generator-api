@@ -19,15 +19,19 @@ from scripts.demo_fixtures import load_catalog, load_request
 
 
 @contextmanager
-def running_api(policy):
-    app = create_app(
-        Settings(
-            _env_file=None,
-            environment="test",
-            mandatory_policy=policy,
-            max_request_bytes=2_000_000,
-            max_resources=200,
-            max_services=1000,
+def running_api(policy, *, app=None):
+    app = (
+        app
+        if app is not None
+        else create_app(
+            Settings(
+                _env_file=None,
+                environment="test",
+                mandatory_policy=policy,
+                max_request_bytes=2_000_000,
+                max_resources=200,
+                max_services=1000,
+            )
         )
     )
     server = uvicorn.Server(
