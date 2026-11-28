@@ -69,7 +69,7 @@ To update dependencies, resolve the reviewed pins in a fresh environment, freeze
 | `app/adapters/` | Legacy/source-specific normalization |
 | `app/models/` | Versioned canonical/candidate schemas, taxonomy, and diagnostics |
 | `app/domain/` | Pure eligibility, filtering, and composition logic |
-| `app/rendering/` | Future geographical maps and PDF rendering |
+| `app/rendering/` | Printable geographical SVG maps; future document/PDF rendering |
 | `tests/` | Service and domain checks |
 
 See the [PRD](PRD.md), [accepted architecture decisions](docs/decisions/001-mvp-architecture-and-contract.md), and [legacy source audit](docs/data/legacy-source-audit.md). The framework setup follows [FastAPI's application documentation](https://fastapi.tiangolo.com/tutorial/first-steps/) and [Pydantic Settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/).
@@ -87,3 +87,10 @@ T009's accepted [mandatory Social Services validator](docs/contracts/mandatory-s
 T010's accepted [service/district selection](docs/contracts/filtering.md) combines mandatory validation, public eligibility, and service-level filtering, retaining eligible Social Services and signaling zero ordinary matches for later document composition.
 
 T011's accepted [document composition model](docs/contracts/composition.md) provides ordered thematic entries and map locations with shared numbers, Spanish selection summaries/no-match text, preserved public details, and an injectable Madrid generation date. Map/template rendering remains subsequent work.
+
+T012's accepted [printable map renderer](docs/geography/rendering.md)
+consumes that composition model and produces offline SVG overviews/detail maps
+with unchanged guide numbers, true-position callouts, navigation context and
+attribution. Generate fictional review artifacts with `python -m scripts.review_maps`;
+the optional `--pdf` flag uses T006's browser tools for map-only A4 review sheets.
+The guide template, integrated PDF pipeline and download endpoint remain later tasks.

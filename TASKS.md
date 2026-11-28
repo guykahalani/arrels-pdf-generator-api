@@ -105,7 +105,8 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T012 — Render complete, legible geographical maps
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Adds offline vector SVG overviews/detail maps from T011, an explicit resource/number/panel index, bounded true-position callouts, dense/coincident marker handling, district/road/landmark context, scale/north/legend, and packaged attribution. Verified: all 347 tests with warnings treated as errors (31 focused map checks), lint/format/dependency/schema checks, source/wheel builds, and offline map generation directly from the built wheel outside the checkout without optional rendering imports. Eight fictional color/monochrome map-only PDFs (48 A4 sheets) pass page-count, text-clipping, selectable-number, embedded-font and vector-output checks with zero browser network requests. Monochrome overview/personalized/crowded maps and rasterized PDF pages were inspected. See [map rendering guide](docs/geography/rendering.md) and fictional review artifacts in ignored `outputs/t012-maps/`. Physical print review, guide template, integrated pagination, PDF pipeline and HTTP endpoints remain subsequent tasks.
 - **Description:** Render dynamic numbered locations with usable bounds, navigation context, legend, and attribution. Handle adjacent/overlapping markers and distant mandatory locations with an overview, inset, or additional map where necessary. Validate every included location against supported geography.
 - **Commit message:** `feat: render printable maps for all selected locations`
 - **Checks:** Every document map ID is locatable without misleading displacement. Nearby and distant fixtures remain readable in monochrome; invalid coordinates, unavailable map assets, or uncovered locations fail explicitly instead of dropping markers.
@@ -119,7 +120,7 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T014 — Integrate maps and verify pagination and print quality
 
-- **Status:** blocked by [T012], [T013]
+- **Status:** blocked by [T013]
 - **Description:** Place maps in the template and implement dynamic page numbering, sensible section breaks, and resource grouping. Handle long entries and large guides without clipping, truncating access conditions, orphaning headings, or excessive font shrinking.
 - **Commit message:** `feat: integrate guide maps and robust print pagination`
 - **Checks:** Review small personalized, full-size, long-text, overlapping-marker, and distant-location PDFs. Text is selectable, fonts are embedded, pages remain legible in grayscale, and all entry/map numbers agree. Record a manual print review checklist.
