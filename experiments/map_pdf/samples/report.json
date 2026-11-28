@@ -1,0 +1,760 @@
+{
+  "scope": "T006 experiment; selections read from T005 oracle, not domain implementation",
+  "python": "3.14.7",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "playwright": "1.65.2",
+    "weasyprint": "70.0",
+    "pypdf": "7.2.0",
+    "pyproj": "3.8.0"
+  },
+  "weasyPrintProbe": {
+    "exitCode": 1,
+    "output": "OSError: cannot load library 'libgobject-2.0-0'"
+  },
+  "cases": [
+    {
+      "name": "personalized-color",
+      "scenario": "personalized",
+      "monochrome": false,
+      "resourceCount": 5,
+      "serviceCount": 7,
+      "generationSecondsBrowserReused": 0.601,
+      "pages": 3,
+      "bytes": 835705,
+      "selectableCharacters": 3363,
+      "allFontsEmbedded": true,
+      "allFontsHaveUnicodeMappings": true,
+      "allSelectedServiceTextPresent": true,
+      "mapPageRasterImageObjects": 0,
+      "fontNames": [
+        "/AAAAAA+NotoSans-Regular",
+        "/BAAAAA+NotoSans-Bold"
+      ],
+      "a4Portrait": true,
+      "map": {
+        "crs": "EPSG:3857",
+        "roads": 19069,
+        "mapBoundsMeters": [
+          234872.89843143974,
+          5067877.37688583,
+          247363.13568502147,
+          5077691.134727931
+        ],
+        "markers": [
+          {
+            "resourceId": "demo-a",
+            "number": 1,
+            "longitude": 2.173,
+            "latitude": 41.38,
+            "anchorX": 787.3426971502228,
+            "anchorY": 1024.137931034466,
+            "badgeX": 787.3426971502228,
+            "badgeY": 1024.137931034466
+          },
+          {
+            "resourceId": "demo-c",
+            "number": 2,
+            "longitude": 2.204,
+            "latitude": 41.408,
+            "anchorX": 1174.146070244089,
+            "anchorY": 558.4221702669769,
+            "badgeX": 1174.146070244089,
+            "badgeY": 558.4221702669769
+          },
+          {
+            "resourceId": "demo-cuesb",
+            "number": 3,
+            "longitude": 2.177,
+            "latitude": 41.437,
+            "anchorX": 837.2528098074976,
+            "anchorY": 75.86206896550061,
+            "badgeX": 837.2528098074976,
+            "badgeY": 75.86206896550061
+          },
+          {
+            "resourceId": "demo-saier",
+            "number": 4,
+            "longitude": 2.128,
+            "latitude": 41.386,
+            "anchorX": 225.85392975590452,
+            "anchorY": 924.3585821148383,
+            "badgeX": 225.85392975590452,
+            "badgeY": 924.3585821148383
+          },
+          {
+            "resourceId": "demo-sis",
+            "number": 5,
+            "longitude": 2.162,
+            "latitude": 41.389,
+            "anchorX": 650.0898873427204,
+            "anchorY": 874.4654549025489,
+            "badgeX": 650.0898873427204,
+            "badgeY": 874.4654549025489
+          }
+        ],
+        "controlPoints": [
+          {
+            "osmType": "node",
+            "osmId": 462295964,
+            "name": "Sagrada Família",
+            "longitude": 2.1738918,
+            "latitude": 41.4040242,
+            "x": 798.4701567671611,
+            "y": 624.5627038650181
+          },
+          {
+            "osmType": "way",
+            "osmId": 377875377,
+            "name": "Arc de Triomf",
+            "longitude": 2.1806446,
+            "latitude": 41.3910421,
+            "x": 882.7284089551727,
+            "y": 840.5018862543469
+          },
+          {
+            "osmType": "way",
+            "osmId": 882021158,
+            "name": "Plaça de Catalunya",
+            "longitude": 2.1694822499999997,
+            "latitude": 41.386715699999996,
+            "x": 743.4498724501867,
+            "y": 912.4559541572968
+          },
+          {
+            "osmType": "node",
+            "osmId": 9868074500,
+            "name": "Parc de la Ciutadella",
+            "longitude": 2.1835111,
+            "latitude": 41.3888152,
+            "x": 918.4952434381865,
+            "y": 877.5389380778903
+          },
+          {
+            "osmType": "way",
+            "osmId": 126832504,
+            "name": "Plaça d'Espanya",
+            "longitude": 2.14913235,
+            "latitude": 41.37502915,
+            "x": 489.5334220591331,
+            "y": 1106.7956549223054
+          }
+        ],
+        "maxIndependentProjectionErrorMeters": 1.862645149230957e-09
+      }
+    },
+    {
+      "name": "personalized-monochrome",
+      "scenario": "personalized",
+      "monochrome": true,
+      "resourceCount": 5,
+      "serviceCount": 7,
+      "generationSecondsBrowserReused": 0.5802,
+      "pages": 3,
+      "bytes": 835611,
+      "selectableCharacters": 3363,
+      "allFontsEmbedded": true,
+      "allFontsHaveUnicodeMappings": true,
+      "allSelectedServiceTextPresent": true,
+      "mapPageRasterImageObjects": 0,
+      "fontNames": [
+        "/AAAAAA+NotoSans-Regular",
+        "/BAAAAA+NotoSans-Bold"
+      ],
+      "a4Portrait": true,
+      "map": {
+        "crs": "EPSG:3857",
+        "roads": 19069,
+        "mapBoundsMeters": [
+          234872.89843143974,
+          5067877.37688583,
+          247363.13568502147,
+          5077691.134727931
+        ],
+        "markers": [
+          {
+            "resourceId": "demo-a",
+            "number": 1,
+            "longitude": 2.173,
+            "latitude": 41.38,
+            "anchorX": 787.3426971502228,
+            "anchorY": 1024.137931034466,
+            "badgeX": 787.3426971502228,
+            "badgeY": 1024.137931034466
+          },
+          {
+            "resourceId": "demo-c",
+            "number": 2,
+            "longitude": 2.204,
+            "latitude": 41.408,
+            "anchorX": 1174.146070244089,
+            "anchorY": 558.4221702669769,
+            "badgeX": 1174.146070244089,
+            "badgeY": 558.4221702669769
+          },
+          {
+            "resourceId": "demo-cuesb",
+            "number": 3,
+            "longitude": 2.177,
+            "latitude": 41.437,
+            "anchorX": 837.2528098074976,
+            "anchorY": 75.86206896550061,
+            "badgeX": 837.2528098074976,
+            "badgeY": 75.86206896550061
+          },
+          {
+            "resourceId": "demo-saier",
+            "number": 4,
+            "longitude": 2.128,
+            "latitude": 41.386,
+            "anchorX": 225.85392975590452,
+            "anchorY": 924.3585821148383,
+            "badgeX": 225.85392975590452,
+            "badgeY": 924.3585821148383
+          },
+          {
+            "resourceId": "demo-sis",
+            "number": 5,
+            "longitude": 2.162,
+            "latitude": 41.389,
+            "anchorX": 650.0898873427204,
+            "anchorY": 874.4654549025489,
+            "badgeX": 650.0898873427204,
+            "badgeY": 874.4654549025489
+          }
+        ],
+        "controlPoints": [
+          {
+            "osmType": "node",
+            "osmId": 462295964,
+            "name": "Sagrada Família",
+            "longitude": 2.1738918,
+            "latitude": 41.4040242,
+            "x": 798.4701567671611,
+            "y": 624.5627038650181
+          },
+          {
+            "osmType": "way",
+            "osmId": 377875377,
+            "name": "Arc de Triomf",
+            "longitude": 2.1806446,
+            "latitude": 41.3910421,
+            "x": 882.7284089551727,
+            "y": 840.5018862543469
+          },
+          {
+            "osmType": "way",
+            "osmId": 882021158,
+            "name": "Plaça de Catalunya",
+            "longitude": 2.1694822499999997,
+            "latitude": 41.386715699999996,
+            "x": 743.4498724501867,
+            "y": 912.4559541572968
+          },
+          {
+            "osmType": "node",
+            "osmId": 9868074500,
+            "name": "Parc de la Ciutadella",
+            "longitude": 2.1835111,
+            "latitude": 41.3888152,
+            "x": 918.4952434381865,
+            "y": 877.5389380778903
+          },
+          {
+            "osmType": "way",
+            "osmId": 126832504,
+            "name": "Plaça d'Espanya",
+            "longitude": 2.14913235,
+            "latitude": 41.37502915,
+            "x": 489.5334220591331,
+            "y": 1106.7956549223054
+          }
+        ],
+        "maxIndependentProjectionErrorMeters": 1.862645149230957e-09
+      }
+    },
+    {
+      "name": "full-monochrome",
+      "scenario": "full",
+      "monochrome": true,
+      "resourceCount": 40,
+      "serviceCount": 78,
+      "generationSecondsBrowserReused": 0.6041,
+      "pages": 14,
+      "bytes": 1009896,
+      "selectableCharacters": 31397,
+      "allFontsEmbedded": true,
+      "allFontsHaveUnicodeMappings": true,
+      "allSelectedServiceTextPresent": true,
+      "mapPageRasterImageObjects": 0,
+      "fontNames": [
+        "/AAAAAA+NotoSans-Regular",
+        "/BAAAAA+NotoSans-Bold"
+      ],
+      "a4Portrait": true,
+      "map": {
+        "crs": "EPSG:3857",
+        "roads": 19069,
+        "mapBoundsMeters": [
+          234314.87228919132,
+          5067101.18802709,
+          247987.95352174577,
+          5077844.323281241
+        ],
+        "markers": [
+          {
+            "resourceId": "demo-01",
+            "number": 1,
+            "longitude": 2.17301,
+            "latitude": 41.38001,
+            "anchorX": 776.4813196620374,
+            "anchorY": 951.0740465318524,
+            "badgeX": 826.4813196620374,
+            "badgeY": 951.0740465318524
+          },
+          {
+            "resourceId": "demo-02",
+            "number": 2,
+            "longitude": 2.1622,
+            "latitude": 41.3892,
+            "anchorX": 653.2677480455482,
+            "anchorY": 811.4629491509991,
+            "badgeX": 703.2677480455482,
+            "badgeY": 811.4629491509991
+          },
+          {
+            "resourceId": "demo-03",
+            "number": 3,
+            "longitude": 2.1422,
+            "latitude": 41.3752,
+            "anchorX": 425.3055433896974,
+            "anchorY": 1024.1379310345133,
+            "badgeX": 475.3055433896974,
+            "badgeY": 1024.1379310345133
+          },
+          {
+            "resourceId": "demo-04",
+            "number": 4,
+            "longitude": 2.1282,
+            "latitude": 41.3862,
+            "anchorX": 265.7320001306016,
+            "anchorY": 857.0400142291253,
+            "badgeX": 315.7320001306016,
+            "badgeY": 857.0400142291253
+          },
+          {
+            "resourceId": "demo-05",
+            "number": 5,
+            "longitude": 2.1302,
+            "latitude": 41.4082,
+            "anchorX": 288.5282205961875,
+            "anchorY": 522.7593506132569,
+            "badgeX": 338.5282205961875,
+            "badgeY": 522.7593506132569
+          },
+          {
+            "resourceId": "demo-06",
+            "number": 6,
+            "longitude": 2.1552,
+            "latitude": 41.4052,
+            "anchorX": 573.4809764160002,
+            "anchorY": 568.3497410458934,
+            "badgeX": 623.4809764160002,
+            "badgeY": 568.3497410458934
+          },
+          {
+            "resourceId": "demo-07",
+            "number": 7,
+            "longitude": 2.1502,
+            "latitude": 41.4282,
+            "anchorX": 516.4904252520383,
+            "anchorY": 218.76960008391256,
+            "badgeX": 566.4904252520383,
+            "badgeY": 218.76960008391256
+          },
+          {
+            "resourceId": "demo-08",
+            "number": 8,
+            "longitude": 2.1772,
+            "latitude": 41.4372,
+            "anchorX": 824.2394015374368,
+            "anchorY": 81.94366209425345,
+            "badgeX": 874.2394015374368,
+            "badgeY": 81.94366209425345
+          },
+          {
+            "resourceId": "demo-09",
+            "number": 9,
+            "longitude": 2.1902,
+            "latitude": 41.4332,
+            "anchorX": 972.4148345637399,
+            "anchorY": 142.7575320919973,
+            "badgeX": 1022.4148345637399,
+            "badgeY": 142.7575320919973
+          },
+          {
+            "resourceId": "demo-10",
+            "number": 10,
+            "longitude": 2.2042,
+            "latitude": 41.4082,
+            "anchorX": 1131.9883778228416,
+            "anchorY": 522.7593506132569,
+            "badgeX": 1181.9883778228416,
+            "badgeY": 522.7593506132569
+          },
+          {
+            "resourceId": "demo-11",
+            "number": 11,
+            "longitude": 2.1734,
+            "latitude": 41.3804,
+            "anchorX": 780.926582652826,
+            "anchorY": 945.1497109611374,
+            "badgeX": 780.926582652826,
+            "badgeY": 995.1497109611374
+          },
+          {
+            "resourceId": "demo-12",
+            "number": 12,
+            "longitude": 2.1624,
+            "latitude": 41.3894,
+            "anchorX": 655.5473700921091,
+            "anchorY": 808.4244033709699,
+            "badgeX": 680.5473700921091,
+            "badgeY": 851.7256735601918
+          },
+          {
+            "resourceId": "demo-13",
+            "number": 13,
+            "longitude": 2.1424,
+            "latitude": 41.3754,
+            "anchorX": 427.5851654362524,
+            "anchorY": 1021.1000393399187,
+            "badgeX": 452.5851654362524,
+            "badgeY": 1064.4013095291407
+          },
+          {
+            "resourceId": "demo-14",
+            "number": 14,
+            "longitude": 2.1284,
+            "latitude": 41.3864,
+            "anchorX": 268.01162217715955,
+            "anchorY": 854.0016086488811,
+            "badgeX": 293.01162217715955,
+            "badgeY": 897.302878838103
+          },
+          {
+            "resourceId": "demo-15",
+            "number": 15,
+            "longitude": 2.1304,
+            "latitude": 41.4084,
+            "anchorX": 290.8078426427455,
+            "anchorY": 519.7199164039592,
+            "badgeX": 315.8078426427455,
+            "badgeY": 563.0211865931811
+          },
+          {
+            "resourceId": "demo-16",
+            "number": 16,
+            "longitude": 2.1554,
+            "latitude": 41.4054,
+            "anchorX": 575.7605984625642,
+            "anchorY": 565.3104471714091,
+            "badgeX": 600.7605984625642,
+            "badgeY": 608.611717360631
+          },
+          {
+            "resourceId": "demo-17",
+            "number": 17,
+            "longitude": 2.1504,
+            "latitude": 41.4284,
+            "anchorX": 518.7700472985963,
+            "anchorY": 215.72922976373934,
+            "badgeX": 543.7700472985963,
+            "badgeY": 259.0304999529613
+          },
+          {
+            "resourceId": "demo-18",
+            "number": 18,
+            "longitude": 2.1774,
+            "latitude": 41.4374,
+            "anchorX": 826.5190235839949,
+            "anchorY": 78.9028702149368,
+            "badgeX": 851.5190235839949,
+            "badgeY": 122.20414040415872
+          },
+          {
+            "resourceId": "demo-19",
+            "number": 19,
+            "longitude": 2.1904,
+            "latitude": 41.4334,
+            "anchorX": 974.6944566102978,
+            "anchorY": 139.71692759591713,
+            "badgeX": 999.6944566102978,
+            "badgeY": 183.01819778513905
+          },
+          {
+            "resourceId": "demo-20",
+            "number": 20,
+            "longitude": 2.2044,
+            "latitude": 41.4084,
+            "anchorX": 1134.2679998693995,
+            "anchorY": 519.7199164039592,
+            "badgeX": 1159.2679998693995,
+            "badgeY": 563.0211865931811
+          },
+          {
+            "resourceId": "demo-21",
+            "number": 21,
+            "longitude": 2.1736,
+            "latitude": 41.3806,
+            "anchorX": 783.206204699384,
+            "anchorY": 942.111576374345,
+            "badgeX": 739.9049345101621,
+            "badgeY": 967.111576374345
+          },
+          {
+            "resourceId": "demo-22",
+            "number": 22,
+            "longitude": 2.1626,
+            "latitude": 41.3896,
+            "anchorX": 657.8269921386672,
+            "anchorY": 805.3858482426103,
+            "badgeX": 632.8269921386672,
+            "badgeY": 848.6871184318322
+          },
+          {
+            "resourceId": "demo-23",
+            "number": 23,
+            "longitude": 2.1426,
+            "latitude": 41.3756,
+            "anchorX": 429.86478748281036,
+            "anchorY": 1018.0621383043361,
+            "badgeX": 404.86478748281036,
+            "badgeY": 1061.3634084935582
+          },
+          {
+            "resourceId": "demo-24",
+            "number": 24,
+            "longitude": 2.1286,
+            "latitude": 41.3866,
+            "anchorX": 270.2912442237205,
+            "anchorY": 850.963193722595,
+            "badgeX": 245.29124422372053,
+            "badgeY": 894.2644639118168
+          },
+          {
+            "resourceId": "demo-25",
+            "number": 25,
+            "longitude": 2.1306,
+            "latitude": 41.4086,
+            "anchorX": 293.0874646893035,
+            "anchorY": 516.680472838416,
+            "badgeX": 268.0874646893035,
+            "badgeY": 559.9817430276379
+          },
+          {
+            "resourceId": "demo-26",
+            "number": 26,
+            "longitude": 2.1556,
+            "latitude": 41.4056,
+            "anchorX": 578.0402205091192,
+            "anchorY": 562.2711439422051,
+            "badgeX": 553.0402205091192,
+            "badgeY": 605.572414131427
+          },
+          {
+            "resourceId": "demo-27",
+            "number": 27,
+            "longitude": 2.1506,
+            "latitude": 41.4286,
+            "anchorX": 521.0496693451543,
+            "anchorY": 212.68885007740323,
+            "badgeX": 496.04966934515426,
+            "badgeY": 255.99012026662518
+          },
+          {
+            "resourceId": "demo-28",
+            "number": 28,
+            "longitude": 2.1776,
+            "latitude": 41.4376,
+            "anchorX": 828.7986456305559,
+            "anchorY": 75.86206896554768,
+            "badgeX": 803.7986456305559,
+            "badgeY": 119.16333915476962
+          },
+          {
+            "resourceId": "demo-29",
+            "number": 29,
+            "longitude": 2.1906,
+            "latitude": 41.4336,
+            "anchorX": 976.9740786568558,
+            "anchorY": 136.67631373157622,
+            "badgeX": 951.9740786568558,
+            "badgeY": 179.97758392079817
+          },
+          {
+            "resourceId": "demo-30",
+            "number": 30,
+            "longitude": 2.2046,
+            "latitude": 41.4086,
+            "anchorX": 1136.5476219159575,
+            "anchorY": 516.680472838416,
+            "badgeX": 1111.5476219159575,
+            "badgeY": 559.9817430276379
+          },
+          {
+            "resourceId": "demo-31",
+            "number": 31,
+            "longitude": 2.1738,
+            "latitude": 41.3808,
+            "anchorX": 785.4858267459449,
+            "anchorY": 939.0734324442759,
+            "badgeX": 742.184556556723,
+            "badgeY": 914.0734324442759
+          },
+          {
+            "resourceId": "demo-32",
+            "number": 32,
+            "longitude": 2.1628,
+            "latitude": 41.3898,
+            "anchorX": 660.1066141852222,
+            "anchorY": 802.3472837676363,
+            "badgeX": 610.1066141852222,
+            "badgeY": 802.3472837676363
+          },
+          {
+            "resourceId": "demo-33",
+            "number": 33,
+            "longitude": 2.1428,
+            "latitude": 41.3758,
+            "anchorX": 432.1444095293714,
+            "anchorY": 1015.0242279280517,
+            "badgeX": 382.1444095293714,
+            "badgeY": 1015.0242279280517
+          },
+          {
+            "resourceId": "demo-34",
+            "number": 34,
+            "longitude": 2.1288,
+            "latitude": 41.3868,
+            "anchorX": 272.57086627027854,
+            "anchorY": 847.9247694506481,
+            "badgeX": 222.57086627027854,
+            "badgeY": 847.9247694506481
+          },
+          {
+            "resourceId": "demo-a",
+            "number": 35,
+            "longitude": 2.173,
+            "latitude": 41.38,
+            "anchorX": 776.3673385597099,
+            "anchorY": 951.2259521050833,
+            "badgeX": 801.3673385597099,
+            "badgeY": 907.9246819158614
+          },
+          {
+            "resourceId": "demo-b",
+            "number": 36,
+            "longitude": 2.16201,
+            "latitude": 41.38901,
+            "anchorX": 651.1021071013206,
+            "anchorY": 814.349558984615,
+            "badgeX": 651.1021071013206,
+            "badgeY": 764.349558984615
+          },
+          {
+            "resourceId": "demo-c",
+            "number": 37,
+            "longitude": 2.204,
+            "latitude": 41.408,
+            "anchorX": 1129.7087557762807,
+            "anchorY": 525.798775466309,
+            "badgeX": 1079.7087557762807,
+            "badgeY": 525.798775466309
+          },
+          {
+            "resourceId": "demo-cuesb",
+            "number": 38,
+            "longitude": 2.177,
+            "latitude": 41.437,
+            "anchorX": 821.9597794908818,
+            "anchorY": 84.98444460302073,
+            "badgeX": 771.9597794908818,
+            "badgeY": 84.98444460302073
+          },
+          {
+            "resourceId": "demo-saier",
+            "number": 39,
+            "longitude": 2.128,
+            "latitude": 41.386,
+            "anchorX": 263.45237808404653,
+            "anchorY": 860.0784104634226,
+            "badgeX": 263.45237808404653,
+            "badgeY": 810.0784104634226
+          },
+          {
+            "resourceId": "demo-sis",
+            "number": 40,
+            "longitude": 2.162,
+            "latitude": 41.389,
+            "anchorX": 650.9881259989902,
+            "anchorY": 814.5014855841279,
+            "badgeX": 728.9304123395897,
+            "badgeY": 859.5014855841279
+          }
+        ],
+        "controlPoints": [
+          {
+            "osmType": "node",
+            "osmId": 462295964,
+            "name": "Sagrada Família",
+            "longitude": 2.1738918,
+            "latitude": 41.4040242,
+            "x": 786.5321732653139,
+            "y": 586.217560571683
+          },
+          {
+            "osmType": "way",
+            "osmId": 377875377,
+            "name": "Arc de Triomf",
+            "longitude": 2.1806446,
+            "latitude": 41.3910421,
+            "x": 863.5013320453185,
+            "y": 783.4760697923796
+          },
+          {
+            "osmType": "way",
+            "osmId": 882021158,
+            "name": "Plaça de Catalunya",
+            "longitude": 2.1694822499999997,
+            "latitude": 41.386715699999996,
+            "x": 736.2716362882987,
+            "y": 849.2054664208723
+          },
+          {
+            "osmType": "node",
+            "osmId": 9868074500,
+            "name": "Parc de la Ciutadella",
+            "longitude": 2.1835111,
+            "latitude": 41.3888152,
+            "x": 896.1740150276145,
+            "y": 817.3090849395318
+          },
+          {
+            "osmType": "way",
+            "osmId": 126832504,
+            "name": "Plaça d'Espanya",
+            "longitude": 2.14913235,
+            "latitude": 41.37502915,
+            "x": 504.3212328619988,
+            "y": 1026.733042616772
+          }
+        ],
+        "maxIndependentProjectionErrorMeters": 2.7939677238464355e-09
+      }
+    }
+  ],
+  "browser": "159.0.8154.6",
+  "browserStartupSeconds": 0.0658,
+  "networkRequestsDuringRendering": []
+}

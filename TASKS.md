@@ -55,7 +55,8 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T006 — Prove geographical map and PDF rendering feasibility
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Includes the offline OSM/SVG → Chromium experiment, licensed map/font assets, three sample PDFs, and measured evidence. Verified: 70 tests, lint/format/dependency/schema checks, independent projection and marker coverage, embedded fonts/Unicode text, complete selected service text, vector map output, grayscale PDF preview, and zero rendering network requests. Personalized samples are 3 A4 pages; full 40-location/78-service sample is 14 pages; generation measured about 0.6 s per sample with a reused browser. See [decision record](docs/decisions/002-map-pdf-feasibility.md) and [reproduction guide](experiments/map_pdf/README.md). WeasyPrint's native-library probe failed; Chromium passed the actual PDF checks. Production geography, templates, and API integration remain later tasks.
 - **Description:** Build a small reproducible experiment using the fictional data to choose the PDF renderer and licensed Barcelona map approach. Verify selectable text, embedded fonts, geographic alignment, printable map resolution, and required native dependencies. Record the decision and asset/license sources.
 - **Commit message:** `chore: verify map and PDF rendering feasibility`
 - **Checks:** A sample A4 PDF contains a real geographical map and aligned numbered markers. Document initial render timing, monochrome quality, map coverage, licensing feasibility, and any unresolved dependency; a schematic map does not count as success.
@@ -64,7 +65,7 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T007 — Prepare licensed Barcelona geography and district lookup
 
-- **Status:** blocked by [T006]
+- **Status:** ready to be picked up
 - **Description:** Package or reproducibly prepare the selected unmarked basemap, district boundaries, useful roads, and landmarks. Implement coordinate projection, coverage checks, and district resolution from verified coordinates or an approved mapping. Include attribution and provenance.
 - **Commit message:** `feat: add Barcelona basemap and district resolution`
 - **Checks:** Known geographic control points align with the map; district and boundary edge cases have explicit behavior. Core generation has no paid API requirement, map assets permit printed output, and unsupported locations produce diagnostics.

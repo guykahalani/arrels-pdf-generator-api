@@ -1,0 +1,39 @@
+{
+  "retrievedAt": "2026-11-28T11:59:12.019556+00:00",
+  "osm": {
+    "sourceUrl": "https://download.bbbike.org/osm/bbbike/Barcelona/Barcelona.osm.pbf",
+    "sourceSha256": "c27666a7f52c65df5120aa823779f9133872b5b2dd564a0cbffbe86bff146b79",
+    "sourceMd5": "976e5e96ed1b97515d714fd875cff166",
+    "osmBaseTimestamp": "2026-11-21T00:00:00Z",
+    "sourceBytes": 73481795,
+    "snapshotFile": "barcelona-osm.json.gz",
+    "rawSha256": "61b5b241596887fc58ab1537595127d9077ef98144aa48521e76ac1a0ec7a319",
+    "bboxSouthWestNorthEast": [
+      41.34,
+      2.09,
+      41.46,
+      2.23
+    ],
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "extraction": "prepare_assets.py: selected roads, parks, coastline, landmark nodes/ways; original coordinates, whole intersecting ways, minimal public tags; no relations",
+    "attribution": "© OpenStreetMap contributors — https://www.openstreetmap.org/copyright"
+  },
+  "font": {
+    "commit": "8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5",
+    "url": "https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notosans/NotoSans%5Bwdth,wght%5D.ttf",
+    "licenseUrl": "https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notosans/OFL.txt",
+    "family": "Noto Sans",
+    "license": "SIL-OFL-1.1",
+    "modification": "Static Regular/Bold instances made with fontTools; wght=400/700, wdth=100."
+  },
+  "sha256": {
+    "barcelona-osm.json.gz": "63eff43af3e5661cc9590d8f91a3c03850cca3af449cd991f849b5acff9ac6a9",
+    "NotoSans.ttf": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+    "NotoSans-Regular.ttf": "16a1ee5229882c1ba577d265014a85d8a4ddbcf5e45bd30bcfbabfdaf89cabf3",
+    "NotoSans-Bold.ttf": "5a0ee56d5fa69689702d64bef03a4a24d58a93f5ae950ff5a004705102668833",
+    "NotoSans-OFL.txt": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+    "ODbL-1.0.txt": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5",
+    "font-source.json": "4653dc70c4f5129bb25add7a059c265ead6979a18d86fa757cdd6dc55757b881"
+  }
+}
