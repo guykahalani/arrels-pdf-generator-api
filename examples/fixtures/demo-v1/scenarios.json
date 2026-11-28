@@ -495,11 +495,20 @@
           ],
           "demo-03": [
             "legal-long"
+          ],
+          "demo-13": [
+            "service-2"
+          ],
+          "demo-23": [
+            "service-2"
+          ],
+          "demo-33": [
+            "service-2"
           ]
         },
         "noMatchingServicesNotice": false
       },
-      "reviewNotes": "Preserve all 24 paragraphs and the final sentinel line; pagination belongs to T014."
+      "reviewNotes": "Preserve all 24 paragraphs and the final sentinel line; pagination belongs to T014. T010 corrects the original expectation to also include demo-13, demo-23, and demo-33: each independently matches legal_advice in sants_montjuic."
     },
     {
       "id": "category-or-type",

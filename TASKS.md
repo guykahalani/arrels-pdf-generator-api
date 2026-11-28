@@ -89,14 +89,15 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T010 — Implement service and district filtering
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Includes pure service-level filtering, a combined mandatory-validation/eligibility/selection entry point with explicit server policy, immutable public selections, and an ordinary-service no-match signal for T011. Verified: all 285 tests with warnings treated as errors (44 focused filtering checks), lint/format checks, schema-artifact consistency, and diff whitespace checks. The unchanged `long-content` input contains three additional matching legal-advice services; corrected its stored expectation and documented the evidence. See [filtering guide](docs/contracts/filtering.md). Composition, map numbering, notice text, and HTTP/rendering integration remain subsequent tasks.
 - **Description:** Select services using OR across category/type alternatives, OR across districts, and AND between service and district criteria. Treat empty/omitted dimensions as unrestricted, retain eligible Social Services regardless of filters, and remove unrelated services from included resources.
 - **Commit message:** `feat: filter guide services and preserve Social Services`
 - **Checks:** Pure domain tests cover the PRD example, full guides, empty filters, bundled services, and zero ordinary matches. Mandatory services never bypass eligibility checks.
 
 ### T011 — Build the source-independent document composition model
 
-- **Status:** blocked by [T010]
+- **Status:** ready to be picked up
 - **Description:** Convert selected services into ordered sections, entries, map locations, selection summaries, and the no-matches notice. Assign deterministic map numbers shared by services at the same physical location. Carry approved wording, schedules, access conditions, public contacts, appointment/women/pet notes, and generation date into the model.
 - **Commit message:** `feat: compose guide sections and shared map identifiers`
 - **Checks:** Multiple services and categories at one location use the same number; separate physical locations remain distinct. Ordering and dates are reproducible under an injected clock, approved text is preserved, and empty sections are omitted.
@@ -133,7 +134,7 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T016 — Expose request validation and consistent HTTP errors
 
-- **Status:** blocked by [T010]
+- **Status:** ready to be picked up
 - **Description:** Implement `POST /v1/guides/validate` using the generation request and domain prerequisites, without rendering. Standardize error bodies and status mappings for malformed requests, oversized inputs, unsupported media, invalid data, rendering failures, and unavailable dependencies.
 - **Commit message:** `feat: expose guide validation and consistent API errors`
 - **Checks:** Endpoint tests verify actionable codes and field paths, including `MISSING_SOCIAL_SERVICES`, and the documented 400/413/415/422/500/503 semantics where applicable. Validation and generation use the same domain prerequisites; runtime rendering can still fail separately.
