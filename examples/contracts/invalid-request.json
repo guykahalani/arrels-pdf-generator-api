@@ -1,0 +1,25 @@
+{
+  "dataset": {
+    "schemaVersion": "1.0",
+    "language": "ca",
+    "resources": [
+      {
+        "id": "fictional-incomplete-location",
+        "name": "FICTIONAL INVALID EXAMPLE",
+        "location": {"address": "Fictional address", "district": "Ciutat Vella", "latitude": 100},
+        "active": true,
+        "publicationStatus": "published",
+        "services": [
+          {
+            "id": "incomplete-service",
+            "category": "hygiene",
+            "types": ["shower"],
+            "directAccess": "yes",
+            "active": true,
+            "publicationStatus": "published"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "normalization_candidates",
+  "dataset": {
+    "schemaVersion": "1.0",
+    "language": "ca",
+    "resources": [
+      {
+        "sourceRow": 12,
+        "name": "EXEMPLE FICTICI — candidat incomplet",
+        "location": {"address": "Adreça fictícia"},
+        "services": [{"category": "hygiene", "types": ["shower"]}]
+      }
+    ]
+  },
+  "issues": [
+    {"sourceRow": 12, "field": "/resources/0/location/district", "code": "DISTRICT_UNRESOLVED", "severity": "error", "message": "Supply an approved district assignment."},
+    {"sourceRow": 12, "field": "/resources/0/services/0/directAccess", "code": "ACCESS_UNRESOLVED", "severity": "error", "message": "Confirm direct-access conditions through external review."}
+  ]
+}

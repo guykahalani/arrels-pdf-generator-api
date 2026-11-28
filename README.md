@@ -1,6 +1,6 @@
 # Arrels Street Guide API
 
-Standalone service for generating printable street guides from approved resource snapshots. This is the **T003 scaffold**: only health and API documentation are implemented. PDF generation, Excel normalization, canonical dataset schemas, production controls, and Docker packaging are later tasks in [TASKS.md](TASKS.md).
+Standalone service for generating printable street guides from approved resource snapshots. The accepted **T003 scaffold** provides health and API documentation. The accepted **T004** adds canonical/candidate schemas and schema-only request validation; see the [schema 1.0 contract](docs/contracts/schema-v1.md). PDF generation, Excel normalization, validation HTTP endpoints, production controls, and Docker packaging are later tasks in [TASKS.md](TASKS.md).
 
 ## Local setup
 
@@ -48,10 +48,13 @@ python -m pytest
 python -m ruff check .
 python -m ruff format --check .
 python -m pip check
+python -m scripts.export_schemas --check
 python -m build --no-isolation
 ```
 
 The smoke suite checks health, documentation/schema availability, environment precedence, disabling docs, and invalid configuration. It uses in-process HTTP requests and does not need a listening server or database. The test dependency follows [Starlette's supported HTTP client](https://starlette.dev/testclient/).
+
+Contract checks also cover required fields, strict types, unknown access values, preserved source text, scoped ID uniqueness, taxonomy membership, incomplete candidates, and diagnostics without rejected values. Schema artifact checks detect drift between the models and tracked JSON.
 
 Direct runtime and development dependencies are pinned in `pyproject.toml`. `requirements.lock` captures the resolved runtime dependency tree; `requirements-dev.lock` includes that tree plus test/lint/build tools. They are pip-compatible version snapshots, not hash-verified lockfiles, resolved on Python 3.14/macOS arm64. Install the lockfiles for repeatable dependency versions. Installing `.[dev]` alone can resolve different transitive versions.
 
@@ -64,7 +67,7 @@ To update dependencies, resolve the reviewed pins in a fresh environment, freeze
 | `app/main.py`, `app/core/` | Application factory and local settings |
 | `app/api/` | HTTP endpoints and transport models |
 | `app/adapters/` | Legacy/source-specific normalization |
-| `app/models/` | Future canonical and candidate schemas |
+| `app/models/` | Versioned canonical/candidate schemas, taxonomy, and diagnostics |
 | `app/domain/` | Pure eligibility, filtering, and composition logic |
 | `app/rendering/` | Future geographical maps and PDF rendering |
 | `tests/` | Service and domain checks |

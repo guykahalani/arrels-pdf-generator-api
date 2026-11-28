@@ -39,14 +39,15 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T004 — Implement the versioned JSON contract and diagnostics
 
-- **Status:** ready to be picked up
+- **Status:** done
+- **Review note:** Accepted through your instruction to commit and push on 2026-11-28. Includes contract models, incomplete candidates, safe field diagnostics, versioned JSON Schemas/registry, and fictional contract examples. Verified: 59 tests with warnings treated as errors, lint/format checks, dependency consistency, generated-schema consistency, documentation links, and source/wheel builds. See [schema 1.0 contract](docs/contracts/schema-v1.md) for T002-based taxonomy additions and the distinction between structural validity and later eligibility/mandatory checks. No new HTTP endpoints or later tasks have been implemented.
 - **Description:** Implement dataset, resource, service, filter, options, and error schemas. Define a separate candidate/diagnostic contract that can represent incomplete Excel normalization results without presenting them as valid generation input. Define ID uniqueness rules and validate coordinates, dates, categories, districts, supported languages/options, and required fields.
 - **Commit message:** `feat: define canonical guide schemas and validation errors`
 - **Checks:** Unknown access values remain `null`; malformed data receives field-level diagnostics; missing/invalid location or schedule data cannot silently become render-ready. Contract examples and critical validation tests cover valid and invalid payloads.
 
 ### T005 — Add fictional datasets and expected selection results
 
-- **Status:** blocked by [T004]
+- **Status:** ready to be picked up
 - **Description:** Create clearly labeled fictional fixtures for a full guide, a personalized guide, and failure cases. Include all configured demonstration Social Services, multiple services per location, different districts, restricted records, unknown access, long content, and a dataset of at least 40 resources and 76 services.
 - **Commit message:** `test: add fictional guide datasets and expected selections`
 - **Checks:** Fixtures contain no real private information and make no production approval claim. Expected results cover showers/storage in Ciutat Vella and Sant Martí, Social Services outside those districts, and zero ordinary matches.
@@ -141,7 +142,7 @@ Based on [PRD.md](PRD.md). This is the implementation backlog. The workspace con
 
 ### T018 — Implement safe workbook ingestion and candidate diagnostics
 
-- **Status:** blocked by [T002], [T003], [T004]
+- **Status:** ready to be picked up
 - **Description:** Implement `.xlsx` reading for the mapped worksheet and columns. Enforce file, archive expansion, row, column, and processing limits; reject malformed workbooks and unsupported formats. Preserve row/column provenance in restricted diagnostics and parse submission IDs as strings with precision-loss warnings where applicable.
 - **Commit message:** `feat: ingest legacy workbooks with bounded candidate parsing`
 - **Checks:** Synthetic workbook tests cover repeated headers, missing sheets, malformed/oversized archives, formulas without usable values, and large numeric identifiers. Candidate parsing never sets publication approval automatically.

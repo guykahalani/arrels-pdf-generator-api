@@ -1,0 +1,36 @@
+{
+  "dataset": {
+    "schemaVersion": "1.0",
+    "language": "ca",
+    "sourceUpdatedAt": "2026-11-28T10:00:00+01:00",
+    "resources": [
+      {
+        "id": "fictional-contract-location",
+        "name": "EXEMPLE FICTICI — no és un servei real",
+        "location": {
+          "address": "Adreça fictícia — no utilitzar per orientar-se",
+          "district": "ciutat_vella",
+          "latitude": 41.38,
+          "longitude": 2.17
+        },
+        "active": true,
+        "publicationStatus": "published",
+        "services": [
+          {
+            "id": "shower-example",
+            "category": "hygiene",
+            "types": ["shower"],
+            "schedule": "Horari fictici: dilluns de 09:00 a 12:00. Tancat els festius.",
+            "accessConditions": "Exemple fictici; no és informació d'accés real.",
+            "directAccess": null,
+            "active": true,
+            "publicationStatus": "published",
+            "appointment": {"required": null, "instructions": "Pendent de revisió fictícia."}
+          }
+        ]
+      }
+    ]
+  },
+  "filters": {"serviceTypes": ["shower", "luggage"], "districts": ["ciutat_vella", "sant_marti"]},
+  "options": {"language": "es", "pageSize": "A4", "colorMode": "monochrome"}
+}

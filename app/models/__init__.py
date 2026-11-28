@@ -1,1 +1,1 @@
-"""Canonical dataset and candidate contracts, to be defined in T004."""
+"""Version-1.0 canonical, candidate, request, and diagnostic contracts."""

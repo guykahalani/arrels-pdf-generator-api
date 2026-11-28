@@ -1,0 +1,551 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arrels:schemas:1.0:dataset",
+  "$defs": {
+    "Appointment": {
+      "additionalProperties": false,
+      "properties": {
+        "required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Required"
+        },
+        "instructions": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instructions"
+        }
+      },
+      "required": [
+        "required"
+      ],
+      "title": "Appointment",
+      "type": "object"
+    },
+    "Location": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "minLength": 1,
+          "title": "Address",
+          "type": "string"
+        },
+        "district": {
+          "enum": [
+            "ciutat_vella",
+            "eixample",
+            "sants_montjuic",
+            "les_corts",
+            "sarria_sant_gervasi",
+            "gracia",
+            "horta_guinardo",
+            "nou_barris",
+            "sant_andreu",
+            "sant_marti"
+          ],
+          "title": "District",
+          "type": "string"
+        },
+        "latitude": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "directions": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Directions"
+        },
+        "googleMapsUrl": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Googlemapsurl"
+        }
+      },
+      "required": [
+        "address",
+        "district",
+        "latitude",
+        "longitude"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "Pets": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Allowed"
+        },
+        "details": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Details"
+        },
+        "schedule": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Schedule"
+        }
+      },
+      "required": [
+        "allowed"
+      ],
+      "title": "Pets",
+      "type": "object"
+    },
+    "PublicContact": {
+      "additionalProperties": false,
+      "properties": {
+        "phone": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phone"
+        },
+        "email": {
+          "anyOf": [
+            {
+              "format": "email",
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Email"
+        },
+        "website": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Website"
+        }
+      },
+      "title": "PublicContact",
+      "type": "object"
+    },
+    "Resource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "organizationId": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Organizationid"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/Location"
+        },
+        "publicContact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublicContact"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "active": {
+          "title": "Active",
+          "type": "boolean"
+        },
+        "publicationStatus": {
+          "enum": [
+            "draft",
+            "pending_review",
+            "published"
+          ],
+          "title": "Publicationstatus",
+          "type": "string"
+        },
+        "services": {
+          "items": {
+            "$ref": "#/$defs/Service"
+          },
+          "minItems": 1,
+          "title": "Services",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "location",
+        "active",
+        "publicationStatus",
+        "services"
+      ],
+      "title": "Resource",
+      "type": "object"
+    },
+    "Service": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "social_services",
+            "sleep",
+            "day_rest",
+            "food",
+            "hygiene",
+            "employment",
+            "storage",
+            "advice",
+            "addiction_support",
+            "healthcare",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "types": {
+          "items": {
+            "enum": [
+              "sis",
+              "saier",
+              "cuesb",
+              "shelter",
+              "day_center",
+              "breakfast",
+              "lunch",
+              "snack",
+              "dinner",
+              "shower",
+              "laundry",
+              "clothing",
+              "haircut",
+              "training",
+              "job_search",
+              "cv_preparation",
+              "employment_guidance",
+              "computer_internet_access",
+              "luggage",
+              "correspondence",
+              "legal_advice",
+              "administrative_advice",
+              "social_advice",
+              "healthcare_guidance",
+              "aggression_discrimination_support",
+              "gender_violence_support",
+              "addiction_support",
+              "addiction_treatment",
+              "medical_assistance",
+              "healthcare_access",
+              "other_assistance"
+            ],
+            "type": "string"
+          },
+          "title": "Types",
+          "type": "array"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "schedule": {
+          "minLength": 1,
+          "title": "Schedule",
+          "type": "string"
+        },
+        "accessConditions": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accessconditions"
+        },
+        "observations": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observations"
+        },
+        "directAccess": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Directaccess"
+        },
+        "active": {
+          "title": "Active",
+          "type": "boolean"
+        },
+        "publicationStatus": {
+          "enum": [
+            "draft",
+            "pending_review",
+            "published"
+          ],
+          "title": "Publicationstatus",
+          "type": "string"
+        },
+        "appointment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Appointment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "women": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Women"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pets": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pets"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "types",
+        "schedule",
+        "directAccess",
+        "active",
+        "publicationStatus"
+      ],
+      "title": "Service",
+      "type": "object"
+    },
+    "Women": {
+      "additionalProperties": false,
+      "properties": {
+        "dedicatedService": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dedicatedservice"
+        },
+        "details": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Details"
+        },
+        "schedule": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Schedule"
+        }
+      },
+      "required": [
+        "dedicatedService"
+      ],
+      "title": "Women",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "language": {
+      "enum": [
+        "ca",
+        "es"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "sourceUpdatedAt": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sourceupdatedat"
+    },
+    "resources": {
+      "items": {
+        "$ref": "#/$defs/Resource"
+      },
+      "title": "Resources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "language",
+    "resources"
+  ],
+  "title": "GuideDataset",
+  "type": "object"
+}
